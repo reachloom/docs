@@ -22,6 +22,8 @@ Editing a queued email returns it to a draft. Failed sends are not retried autom
 
 For campaigns that require review, emails wait until approved. With review off, the campaign can queue messages by itself while it is on. A paused campaign does not send queued emails automatically.
 
+A mailbox that receives by [webhook](/publishing/incoming-webhooks) sends nothing by itself until an email has arrived through it.
+
 ## Set the sending window
 
 Open **Settings → Sending** to choose the workspace's time zone, working days, and start and end hours. These settings control automatic sends and scheduled campaign work.
@@ -60,7 +62,7 @@ Before an address is saved or an email is sent, Reachloom checks that it is writ
 
 Many bounces damage a mailbox. If 8% or more of the emails sent in the last 7 days bounced (with at least 10 sent), or 5 emails bounced within a day, Reachloom switches off every campaign that sends from the workspace's mailbox. Each campaign's [Activity](/tools/activity) says why, and you get an alert if you have set up [notifications](/account/notifications).
 
-Bounced addresses are already on your do-not-contact list. When you switch a campaign on again, Reachloom asks you to confirm and counts only new bounces. The workspace chat and MCP cannot switch a paused mailbox back on. Reachloom cannot see spam complaints through Gmail, Outlook, or SMTP, so bounces are the signal it uses.
+Bounced addresses are already on your do-not-contact list. When you switch a campaign on again, Reachloom asks you to confirm and counts only new bounces. The workspace chat and MCP cannot switch a paused mailbox back on. Gmail, Outlook and SMTP do not report spam complaints, so bounces are the signal the pause uses. A mailbox with [delivery notifications](/publishing/incoming-webhooks#delivery-notifications) also records complaints and adds that person to your do-not-contact list.
 
 ## Warm-up
 

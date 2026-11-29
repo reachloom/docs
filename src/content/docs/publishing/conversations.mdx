@@ -1,11 +1,25 @@
 ---
 title: "Inbox and conversations"
-description: "Read replies, answer people, and manage campaign conversations."
+description: "Read replies, write email, and manage conversations."
 sidebar:
   order: 23
 ---
 
-The **Inbox** brings together every campaign in the workspace. Filter by campaign when you want to focus on one.
+The **Inbox** brings together every campaign in the workspace, and the conversations that belong to no campaign. The filter at the top shows all conversations, only campaign ones, only standalone ones, or one campaign. Search looks through names, addresses, subjects and message text in the conversations the Inbox has loaded (the newest 300).
+
+## Write a new email
+
+**Compose** sends an email outside any campaign, from the mailbox you choose. It goes at once, counts against the mailbox and workspace daily limits, and is refused for an address on your do-not-contact list. No signature or unsubscribe link is added.
+
+## Standalone conversations
+
+A composed email starts a standalone conversation. So does mail from someone new that arrives by [incoming webhook](/publishing/incoming-webhooks). No AI reads these and nothing answers them by itself. They cannot be marked won, and the person is added to People only once you write to them.
+
+An email from someone you are writing to in a campaign stays with that campaign, so the follow-up stops.
+
+## Unread
+
+New messages are marked, and the number is next to **Inbox**. Use **Mark unread** to come back to one later.
 
 First emails that have not been sent appear under **Drafts**. After a pitch is sent, its replies and follow-ups stay inside the conversation.
 
@@ -26,7 +40,15 @@ The green **Approve** button queues the email. Other actions are in the ⋮ menu
 
 Click a row to open the conversation panel. Its page and campaign chips and its person chip work the same way as in a draft. Read the thread, check any proposed answer, and edit it before sending. You can also write an answer yourself.
 
-Reachloom reads only the conversations started by its own sent emails, from whichever [mailbox](/publishing/mailbox) you connected. **Check inbox** looks for new replies now; background sync also runs regularly.
+From a connected [mailbox](/publishing/mailbox), Reachloom reads only the conversations started by its own sent emails. **Check inbox** looks for new replies now; background sync also runs regularly.
+
+## Delivery status
+
+When your provider sends [delivery notifications](/publishing/incoming-webhooks#delivery-notifications), an email shows **Delivered**, **Delayed**, **Soft bounce**, **Bounced**, **Rejected** or **Marked as spam**. Without them it shows as sent, which does not prove it arrived.
+
+## Attachments
+
+Attachments are not supported. A message that came with files or images shows a notice. Reachloom does not keep them, so get them from your own mail system if it still has a copy. You can request attachment support from the notice.
 
 ## Automatic replies
 

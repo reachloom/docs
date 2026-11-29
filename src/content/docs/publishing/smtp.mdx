@@ -1,11 +1,14 @@
 ---
-title: "Connect another mailbox (SMTP and IMAP)"
-description: "Send from Zoho, Fastmail, iCloud, Yahoo, or your own domain with an app password."
+title: "Connect another mailbox (SMTP)"
+description: "Send over SMTP, and receive over IMAP or by incoming webhook."
 sidebar:
   order: 21.3
 ---
 
-Use this for any mailbox that offers SMTP to send and IMAP to read replies. Open **Settings → Mailbox**, choose **Connect mailbox**, and pick **Other (SMTP + IMAP)**.
+Use this for any address that can send over SMTP. Open **Settings → Mailbox**, choose **Connect mailbox**, and pick **Other (SMTP)**. Replies arrive in one of two ways:
+
+- **IMAP**: Reachloom reads the mailbox. The reading account can have its own user name and password.
+- **Incoming webhook**: your own email service sends each message to Reachloom, so you need no mailbox and no IMAP. See [receive by webhook](#receive-by-webhook).
 
 ## Fill in the form
 
@@ -28,9 +31,17 @@ The server must be a public address. Reachloom does not connect to private netwo
 
 The password is stored encrypted and is never shown again or sent back to your browser. Change it at your provider and connect again if you reset it. Removing the mailbox deletes the stored password.
 
+## Receive by webhook
+
+Choose **Incoming webhook** in the form, then copy the webhook address and the signing secret. The secret is shown once. Follow the guide for [Cloudflare Email Routing](https://reachloom.app/blog/cloudflare-email-routing-inbox/), [Amazon SES](https://reachloom.app/blog/aws-ses-without-imap/) or [your own system](https://reachloom.app/blog/connect-custom-email-infrastructure/).
+
+Campaigns send nothing by themselves from the mailbox until an email has arrived through the webhook. Open the mailbox to see both directions and recent activity, send a test, rotate the secret, switch receiving off or make a new address. See [incoming webhooks](/publishing/incoming-webhooks).
+
+Attachments are not supported. Files and embedded images are removed when mail arrives.
+
 ## What Reachloom reads
 
-Reachloom reads only the conversations started by its own sent emails. It does not import your inbox. See [choose a mailbox](/publishing/mailbox).
+Over IMAP, Reachloom reads only the conversations started by its own sent emails. It does not import your inbox. With a webhook, everything your service sends for that address is kept. See [choose a mailbox](/publishing/mailbox).
 
 ## If it does not connect
 

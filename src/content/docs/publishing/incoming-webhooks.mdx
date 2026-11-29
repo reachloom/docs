@@ -1,0 +1,62 @@
+---
+title: "Incoming webhooks"
+description: "Receive email and delivery notifications from your own infrastructure, without IMAP."
+sidebar:
+  order: 21.4
+---
+
+An [SMTP mailbox](/publishing/smtp) can receive by webhook: your own email service posts each message to Reachloom. You need no mailbox subscription and no IMAP. This is not the same as the outgoing webhooks in [Notifications](/account/notifications), which tell your systems what happened.
+
+Guides: [Cloudflare Email Routing](https://reachloom.app/blog/cloudflare-email-routing-inbox/), [Amazon SES](https://reachloom.app/blog/aws-ses-without-imap/), [your own system](https://reachloom.app/blog/connect-custom-email-infrastructure/).
+
+## Connect
+
+1. Open **Settings → Mailbox → Connect mailbox → Other (SMTP)** and enter your sending server.
+2. Under **How do replies arrive?** choose **Incoming webhook**, then who delivers the mail.
+3. Copy the webhook address and the signing secret. The secret is shown once.
+4. Set up your service, then open the mailbox and choose **Send test email**.
+
+Campaigns send nothing by themselves from this mailbox until an email has arrived through the webhook, and not while receiving is switched off. A follow-up also waits while a received email is not processed yet.
+
+## The mailbox page
+
+Choose a mailbox in **Settings → Mailbox** to open its page.
+
+- **Receiving** shows the status, the last email received and the last problem.
+- **New secret** keeps the old one working for 24 hours, or drops it at once.
+- **New address** replaces the address and the secret. The old address stops working at once.
+- **Switch off** refuses every request until you switch it on again.
+- **Recent activity** lists the latest requests and what happened to them. A failed one can be retried or discarded.
+
+## Request format
+
+Send `POST` over HTTPS to your webhook address, signed with [Standard Webhooks](https://www.standardwebhooks.com): the headers `webhook-id`, `webhook-timestamp` and `webhook-signature` (`v1,` and the base64 HMAC-SHA256 of `id.timestamp.body`). The key is the base64 text after `whsec_`, decoded. The timestamp must be within 5 minutes.
+
+| `Content-Type` | Body |
+| --- | --- |
+| `message/rfc822` | The raw email |
+| `application/json` | `{ "type": "...", "data": { ... } }` |
+
+| `type` | `data` |
+| --- | --- |
+| `email.received` | `raw` (base64), or `from` (required), `to`, `subject`, `text`, `html`, `messageId`, `inReplyTo`, `references`, `date`, `headers`, `attachments` |
+| `email.delivered`, `email.bounced`, `email.soft_bounced`, `email.complained`, `email.rejected`, `email.delayed` | `messageId` (required), `recipient`, `reason`, `timestamp` |
+| `webhook.test` | none |
+
+| Answer | Meaning |
+| --- | --- |
+| 200 or 202 | Accepted. `duplicate: true` means Reachloom already had it |
+| 400, 413 | Wrong format or over 40 MB. Do not resend as it is |
+| 401 | Missing, old or wrong signature |
+| 403, 404 | Switched off, not HTTPS, or the address changed |
+| 429, 500 | Try again later with the same `webhook-id` |
+
+Each mailbox accepts 120 requests a minute and 2,000 a day.
+
+## Delivery notifications
+
+They are optional. A hard bounce blocks the address, a complaint adds the person to your do-not-contact list, and a refusal stops the follow-ups. Without notifications an email only shows as sent.
+
+## What is kept
+
+The text, sender, recipient, subject and time of each message, including mail that has nothing to do with a campaign. Files and embedded images are removed when mail arrives and cannot be recovered from Reachloom. No raw email is kept. A message that cannot be processed is removed after 30 days.

@@ -1,6 +1,6 @@
 ---
 title: "Choose a mailbox"
-description: "Send from Gmail, Outlook, or any mailbox that supports SMTP and IMAP."
+description: "Send from Gmail, Outlook, or any SMTP server."
 sidebar:
   order: 21
 ---
@@ -11,7 +11,7 @@ A workspace can connect several mailboxes (up to 5). Open **Settings → Mailbox
 | --- | --- | --- |
 | [Gmail](/publishing/gmail) | Google Workspace or a personal Gmail account | Sign in with Google and allow sending and reading replies |
 | [Outlook / Microsoft 365](/publishing/outlook) | Outlook.com, Hotmail, or a work account | Sign in with Microsoft and allow sending and reading replies |
-| [Other (SMTP + IMAP)](/publishing/smtp) | Zoho, Fastmail, iCloud, Yahoo, or your own domain | Enter a user name and an app password |
+| [Other (SMTP)](/publishing/smtp) | Amazon SES, Zoho, Fastmail, iCloud, Yahoo, or your own domain | Enter your SMTP sign-in, then choose IMAP or an [incoming webhook](/publishing/incoming-webhooks) for replies |
 
 All three work the same after they are connected. Sending limits, the cancel delay, sending hours, and the protections in [review and sending](/publishing/sending) apply to every mailbox type.
 
@@ -21,11 +21,15 @@ When you connect, choose **New**, **Some history** or **Established**. A new mai
 
 ## What Reachloom reads
 
-Reachloom reads only the conversations started by its own sent emails. It does not import your inbox, whichever mailbox you connect. Replies are checked in the background, and **Check inbox** looks right away.
+From a connected mailbox, Reachloom reads only the conversations started by its own sent emails. It does not import your inbox. An SMTP mailbox that [receives by webhook](/publishing/smtp#receive-by-webhook) is different: all mail sent to the webhook is kept. Replies are checked in the background, and **Check inbox** looks right away.
 
 ## Deleting a workspace or account
 
 Deleting a workspace, or your account with the workspaces only you use, asks Google to revoke Reachloom's access first. Microsoft offers no way to revoke a saved sign-in from here, so remove it in your Microsoft account's app permissions if you want it gone there too. A saved SMTP password is deleted with the connection.
+
+## The mailbox page
+
+Choose an address in **Settings → Mailbox** to open its page: sending and receiving health, the name and daily limit, the server settings of an SMTP mailbox, a test email and the DNS check.
 
 ## Several mailboxes
 
@@ -33,7 +37,7 @@ Each mailbox has its own name, its own daily limit (1 to 50), its own warm-up an
 
 - **Which mailbox sends.** By default a new conversation goes from the connected mailbox with the most room left today, taking turns when two are level. On a campaign's **Automation** page you can tick the mailboxes it may use: none ticked means any, one ticked is a dedicated sender.
 - **Sender continuity.** A conversation stays on the mailbox it started from: its answers and follow-ups always leave from there. If that mailbox is paused, disconnected, restricted or full for the day, the conversation waits. It is never moved to another mailbox.
-- **Inbox.** The Inbox shows every mailbox together. When there is more than one, a mailbox filter appears next to the campaign filter.
+- **Inbox.** The Inbox shows every mailbox together. When there is more than one, a mailbox filter appears next to the conversation filter.
 - **Pause.** From a mailbox's menu you can pause just that one. **Pause all sending** on the same page stops every mailbox of the workspace at once: nothing new leaves, and queued emails wait. Emails a provider has already accepted cannot be recalled.
 - **Restricted.** If a provider restricts sending from a mailbox, Reachloom stops that mailbox, tells you, and does not send its emails from another one to get around it. Check with the provider, then switch it back on from its menu.
 - **DNS and authentication.** A mailbox's menu has **Check DNS and authentication**. It reads the public SPF, DMARC and MX records of the domain, and DKIM if you give the selector. Each result is verified, misconfigured or unknown. It describes records, not delivery: Reachloom does not claim an email reached an inbox.
