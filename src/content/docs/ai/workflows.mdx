@@ -13,12 +13,38 @@ Connect your agent through [MCP](/ai/mcp) first. These workflows prepare work fo
 
 The agent can:
 
-1. Read `get_status`.
-2. Call `create_campaign` with `kind: "list"`.
-3. Follow the returned `searchTaskId` with `get_task`, if present.
-4. Use `update_brief` to refine the target, angle, and exclusions.
-5. Read `list_pages`, then call `write_emails`.
-6. Show the drafts from `list_emails`.
+<Steps>
+<Step title="Read the status">
+
+Read `get_status`.
+
+</Step>
+<Step title="Create the campaign">
+
+Call `create_campaign` with `kind: "list"`.
+
+</Step>
+<Step title="Follow the search">
+
+Follow the returned `searchTaskId` with `get_task`, if present.
+
+</Step>
+<Step title="Refine the brief">
+
+Use `update_brief` to refine the target, angle, and exclusions.
+
+</Step>
+<Step title="Write the emails">
+
+Read `list_pages`, then call `write_emails`.
+
+</Step>
+<Step title="Show the drafts">
+
+Show the drafts from `list_emails`.
+
+</Step>
+</Steps>
 
 The first search starts when the campaign is created, so wait for it before starting another search. Open **Inbox → Drafts** to review the emails. The agent cannot approve them or switch the campaign on.
 
@@ -28,10 +54,28 @@ The first search starts when the campaign is created, so wait for it before star
 
 The agent can:
 
-1. Call `list_content` and pick the page's `id`.
-2. Call `create_campaign` with `contentAssetId` set to that `id`. Unknown ids return `No such page. Use list_content.`
-3. Follow the returned `searchTaskId` with `get_task`, if present.
-4. Read `list_pages`, then call `write_emails`.
+<Steps>
+<Step title="Pick the page">
+
+Call `list_content` and pick the page's `id`.
+
+</Step>
+<Step title="Create the campaign">
+
+Call `create_campaign` with `contentAssetId` set to that `id`. Unknown ids return `No such page. Use list_content.`
+
+</Step>
+<Step title="Follow the search">
+
+Follow the returned `searchTaskId` with `get_task`, if present.
+
+</Step>
+<Step title="Write the emails">
+
+Read `list_pages`, then call `write_emails`.
+
+</Step>
+</Steps>
 
 A campaign for one page counts only a link to that page as a win. The campaign is paused and waits for review of every email. MCP cannot create ideas, edit content sources, or switch the campaign on: do those in the dashboard.
 

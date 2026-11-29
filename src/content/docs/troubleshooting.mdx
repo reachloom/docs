@@ -56,11 +56,33 @@ Fix the address and try again. Adding pages of other people's sites is a differe
 
 Check these, in order:
 
-1. Compute the signature over the **raw body**, not over JSON that was parsed and written again.
-2. The signed text is `timestamp.body`: the `x-reachloom-timestamp` value, a dot, then the body.
-3. Use the secret of that channel. **Rotate signing secret** makes the old one stop working at once.
-4. The signature header starts with `sha256=`. Compare the whole value, or add the prefix yourself.
-5. Your server's clock must be within 5 minutes of the real time if you reject old timestamps.
+<Steps>
+<Step title="Sign the raw body">
+
+Compute the signature over the **raw body**, not over JSON that was parsed and written again.
+
+</Step>
+<Step title="Check the signed text">
+
+The signed text is `timestamp.body`: the `x-reachloom-timestamp` value, a dot, then the body.
+
+</Step>
+<Step title="Use the right secret">
+
+Use the secret of that channel. **Rotate signing secret** makes the old one stop working at once.
+
+</Step>
+<Step title="Check the header">
+
+The signature header starts with `sha256=`. Compare the whole value, or add the prefix yourself.
+
+</Step>
+<Step title="Check the clock">
+
+Your server's clock must be within 5 minutes of the real time if you reject old timestamps.
+
+</Step>
+</Steps>
 
 Code for Node and Python is on [Webhooks](/api/webhooks#check-the-signature).
 

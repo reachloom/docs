@@ -11,10 +11,28 @@ Setup guides: [Amazon SES](/publishing/amazon-ses), [SendGrid](/publishing/sendg
 
 ## Connect
 
-1. Open **Settings → Mailbox → Connect mailbox → Other (SMTP)** and enter your sending server.
-2. Under **How do replies arrive?** choose **Incoming webhook**, then who delivers the mail.
-3. Copy the webhook address and the signing secret. The secret is shown once.
-4. Set up your service, then open the mailbox and choose **Send test email**.
+<Steps>
+<Step title="Enter your sending server">
+
+Open **Settings → Mailbox → Connect mailbox → Other (SMTP)** and enter your sending server.
+
+</Step>
+<Step title="Choose incoming webhook">
+
+Under **How do replies arrive?** choose **Incoming webhook**, then who delivers the mail.
+
+</Step>
+<Step title="Copy the webhook details">
+
+Copy the webhook address and the signing secret. The secret is shown once.
+
+</Step>
+<Step title="Set up and test">
+
+Set up your service, then open the mailbox and choose **Send test email**.
+
+</Step>
+</Steps>
 
 Campaigns send nothing by themselves from this mailbox until an email has arrived through the webhook, and not while receiving is switched off. A follow-up also waits while a received email is not processed yet.
 

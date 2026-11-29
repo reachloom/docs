@@ -9,9 +9,23 @@ There is no native HubSpot integration yet. Connect through [n8n](/automation/n8
 
 ## Reachloom to HubSpot
 
-1. Add a webhook channel and tick **Reply received**, **They agreed**, **Link won**, **Link lost** and **Do not contact**.
-2. In your tool, check the signature and skip repeated event ids.
-3. Use the HubSpot step that **creates or updates a contact** by email. HubSpot matches on the address, so one person stays one contact.
+<Steps>
+<Step title="Add a webhook channel">
+
+Add a webhook channel and tick **Reply received**, **They agreed**, **Link won**, **Link lost** and **Do not contact**.
+
+</Step>
+<Step title="Check each event">
+
+In your tool, check the signature and skip repeated event ids.
+
+</Step>
+<Step title="Create or update the contact">
+
+Use the HubSpot step that **creates or updates a contact** by email. HubSpot matches on the address, so one person stays one contact.
+
+</Step>
+</Steps>
 
 | Reachloom event | In HubSpot |
 | --- | --- |

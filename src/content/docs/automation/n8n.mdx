@@ -19,9 +19,23 @@ Download a file and use **Import from file** in n8n.
 
 ## Set up the webhook workflows
 
-1. In Reachloom open **Settings → Notifications** and add a **Webhook** channel with the address your tool gives you. Copy the signing secret.
-2. Open the channel's menu, choose **CRM events**, and tick what you want.
-3. Create an API key under **Settings → Developer API** if the workflow also calls Reachloom.
+<Steps>
+<Step title="Add a webhook channel">
+
+In Reachloom open **Settings → Notifications** and add a **Webhook** channel with the address your tool gives you. Copy the signing secret.
+
+</Step>
+<Step title="Choose the events">
+
+Open the channel's menu, choose **CRM events**, and tick what you want.
+
+</Step>
+<Step title="Create an API key">
+
+Create an API key under **Settings → Developer API** if the workflow also calls Reachloom.
+
+</Step>
+</Steps>
 
 Paste the signing secret into the **Sign it ourselves** node and activate the workflow. Use the **production** URL of the webhook node. The workflow checks the signature and the age of each message, and remembers the last 500 event ids. n8n keeps that memory only for active workflows, not for test runs.
 

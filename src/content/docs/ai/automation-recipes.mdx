@@ -13,24 +13,74 @@ For ready-made workflows and CRM guides, see [Automation and CRM](/automation). 
 
 ## n8n: a link was won → notify and log
 
-1. **Webhook** node, method POST. Use its production URL as a Reachloom webhook channel.
-2. **Code** node: compute `HMAC-SHA256(secret, timestamp + "." + rawBody)` and compare it with the `x-reachloom-signature` header; stop when it differs or the timestamp is more than 5 minutes old. [Webhooks](/api/webhooks#check-the-signature) has full code for Node and Python.
-3. **IF** `event` is `won`.
-4. **Google Sheets** (append a row with `url`, `subject`, `at`) or **Slack** (a message).
+<Steps>
+<Step title="Receive the event">
+
+**Webhook** node, method POST. Use its production URL as a Reachloom webhook channel.
+
+</Step>
+<Step title="Check the signature">
+
+**Code** node: compute `HMAC-SHA256(secret, timestamp + "." + rawBody)` and compare it with the `x-reachloom-signature` header; stop when it differs or the timestamp is more than 5 minutes old. [Webhooks](/api/webhooks#check-the-signature) has full code for Node and Python.
+
+</Step>
+<Step title="Filter won links">
+
+**IF** `event` is `won`.
+
+</Step>
+<Step title="Log or notify">
+
+**Google Sheets** (append a row with `url`, `subject`, `at`) or **Slack** (a message).
+
+</Step>
+</Steps>
 
 The `won` event carries the contact's address; keep it out of public channels.
 
 ## Zapier: a positive reply → CRM task
 
-1. **Webhooks by Zapier → Catch Hook** is the channel address.
-2. **Filter**: `event` is `agreed`.
-3. **Code by Zapier**: verify the signature as above (Catch Hook gives the raw body with *Catch Raw Hook*).
-4. Create a task or contact in your CRM from `contact`, `subject` and `url`.
+<Steps>
+<Step title="Set the channel address">
+
+**Webhooks by Zapier → Catch Hook** is the channel address.
+
+</Step>
+<Step title="Filter the event">
+
+**Filter**: `event` is `agreed`.
+
+</Step>
+<Step title="Verify the signature">
+
+**Code by Zapier**: verify the signature as above (Catch Hook gives the raw body with *Catch Raw Hook*).
+
+</Step>
+<Step title="Create the CRM record">
+
+Create a task or contact in your CRM from `contact`, `subject` and `url`.
+
+</Step>
+</Steps>
 
 ## Make: a new article → paused campaign draft
 
-1. **Webhooks → Custom webhook** is the channel address, with **Updates** switched on.
-2. **Filter**: `type` is `content.discovered`.
-3. **HTTP → Make a request** to the MCP endpoint with `create_campaign`: `name` (the page title), `kind` `docs`, `ask`, and `contentAssetId` = `data.assetId`.
+<Steps>
+<Step title="Set the channel address">
+
+**Webhooks → Custom webhook** is the channel address, with **Updates** switched on.
+
+</Step>
+<Step title="Filter new articles">
+
+**Filter**: `type` is `content.discovered`.
+
+</Step>
+<Step title="Create the campaign">
+
+**HTTP → Make a request** to the MCP endpoint with `create_campaign`: `name` (the page title), `kind` `docs`, `ask`, and `contentAssetId` = `data.assetId`.
+
+</Step>
+</Steps>
 
 The campaign is paused and waits for review of every email. You choose what to switch on in the dashboard; no outreach starts from the workflow.

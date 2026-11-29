@@ -16,9 +16,23 @@ A blueprint holds the shape of the scenario. After importing, create the webhook
 
 ## Receive events
 
-1. In Reachloom open **Settings → Notifications** and add a **Webhook** channel with the address your tool gives you. Copy the signing secret.
-2. Open the channel's menu, choose **CRM events**, and tick what you want.
-3. Create an API key under **Settings → Developer API** if the workflow also calls Reachloom.
+<Steps>
+<Step title="Add a webhook channel">
+
+In Reachloom open **Settings → Notifications** and add a **Webhook** channel with the address your tool gives you. Copy the signing secret.
+
+</Step>
+<Step title="Choose the events">
+
+Open the channel's menu, choose **CRM events**, and tick what you want.
+
+</Step>
+<Step title="Create an API key">
+
+Create an API key under **Settings → Developer API** if the workflow also calls Reachloom.
+
+</Step>
+</Steps>
 
 The replies blueprint passes only `reply.received` and `conversation.agreed` and sets `email`, `name`, `campaign` and `eventId`. Add your CRM module after it and match on `email`.
 

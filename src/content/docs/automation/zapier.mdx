@@ -9,12 +9,35 @@ Zapier templates need a published Zapier app, which Reachloom does not have yet.
 
 ## Receive events
 
-1. In Reachloom open **Settings → Notifications** and add a **Webhook** channel with the address your tool gives you. Copy the signing secret.
-2. Open the channel's menu, choose **CRM events**, and tick what you want.
-3. Create an API key under **Settings → Developer API** if the workflow also calls Reachloom.
+<Steps>
+<Step title="Add a webhook channel">
 
-1. Trigger: **Webhooks by Zapier → Catch Raw Hook**. Its address goes into the Reachloom channel. Raw is needed for the signature.
-2. Action: **Code by Zapier** (JavaScript). Map `body`, `signature` (the `x-reachloom-signature` header), `timestamp` (`x-reachloom-timestamp`) and `secret` as input data:
+In Reachloom open **Settings → Notifications** and add a **Webhook** channel with the address your tool gives you. Copy the signing secret.
+
+</Step>
+<Step title="Choose the events">
+
+Open the channel's menu, choose **CRM events**, and tick what you want.
+
+</Step>
+<Step title="Create an API key">
+
+Create an API key under **Settings → Developer API** if the workflow also calls Reachloom.
+
+</Step>
+</Steps>
+
+Then build the Zap:
+
+<Steps>
+<Step title="Add the trigger">
+
+Trigger: **Webhooks by Zapier → Catch Raw Hook**. Its address goes into the Reachloom channel. Raw is needed for the signature.
+
+</Step>
+<Step title="Check the signature">
+
+Action: **Code by Zapier** (JavaScript). Map `body`, `signature` (the `x-reachloom-signature` header), `timestamp` (`x-reachloom-timestamp`) and `secret` as input data:
 
 ```js
 const crypto = require('crypto');
@@ -26,8 +49,18 @@ const event = JSON.parse(body);
 return { id: event.id, type: event.type, ...event.data };
 ```
 
-3. **Filter**: `type` is the event you want, for example `conversation.agreed`.
-4. Your CRM step: find or create the record by `contactEmail`.
+</Step>
+<Step title="Filter the events">
+
+**Filter**: `type` is the event you want, for example `conversation.agreed`.
+
+</Step>
+<Step title="Update your CRM">
+
+Your CRM step: find or create the record by `contactEmail`.
+
+</Step>
+</Steps>
 
 ## Call Reachloom
 

@@ -22,16 +22,48 @@ Email Routing needs Cloudflare's MX records. If `example.com` already has Google
 
 ## 1. Connect the mailbox
 
-1. Open **Settings → Mailbox → Connect mailbox → Other (SMTP)** and enter your sending server.
-2. Choose **Incoming webhook** and **Cloudflare Email Routing**, then **Connect**.
-3. Copy the webhook address and the signing secret. The secret is shown once.
+<Steps>
+<Step title="Enter your sending server">
+
+Open **Settings → Mailbox → Connect mailbox → Other (SMTP)** and enter your sending server.
+
+</Step>
+<Step title="Choose how replies arrive">
+
+Choose **Incoming webhook** and **Cloudflare Email Routing**, then **Connect**.
+
+</Step>
+<Step title="Copy the webhook details">
+
+Copy the webhook address and the signing secret. The secret is shown once.
+
+</Step>
+</Steps>
 
 ## 2. Create the Worker
 
-1. In Cloudflare, create a Worker and replace its code with [cloudflare-email-worker.js](https://my.reachloom.app/integrations/cloudflare-email-worker.js).
-2. Add the secrets `REACHLOOM_WEBHOOK_URL` and `REACHLOOM_SECRET`.
-3. Add `BACKUP_ADDRESS` with your verified destination. Mail goes there if Reachloom cannot take it.
-4. Optional: set `KEEP_COPY` to `true` to forward every email to the backup too. This keeps your attachments.
+<Steps>
+<Step title="Create the Worker">
+
+In Cloudflare, create a Worker and replace its code with [cloudflare-email-worker.js](https://my.reachloom.app/integrations/cloudflare-email-worker.js).
+
+</Step>
+<Step title="Add the secrets">
+
+Add the secrets `REACHLOOM_WEBHOOK_URL` and `REACHLOOM_SECRET`.
+
+</Step>
+<Step title="Add a backup address">
+
+Add `BACKUP_ADDRESS` with your verified destination. Mail goes there if Reachloom cannot take it.
+
+</Step>
+<Step title="Keep a copy">
+
+Optional: set `KEEP_COPY` to `true` to forward every email to the backup too. This keeps your attachments.
+
+</Step>
+</Steps>
 
 ## 3. Route your address
 

@@ -9,10 +9,28 @@ A webhook is a [notification channel](/account/notifications) of the kind **Webh
 
 ## Set it up
 
-1. Open **Settings → Notifications** and add a channel of the kind **Webhook**.
-2. Enter your address. It must start with `https://` and point to a public server.
-3. Copy the signing secret. It starts with `whsec_` and is shown once.
-4. Open the channel's menu and choose **Send test** to check that your server answers.
+<Steps>
+<Step title="Add a webhook channel">
+
+Open **Settings → Notifications** and add a channel of the kind **Webhook**.
+
+</Step>
+<Step title="Enter your address">
+
+Enter your address. It must start with `https://` and point to a public server.
+
+</Step>
+<Step title="Copy the signing secret">
+
+Copy the signing secret. It starts with `whsec_` and is shown once.
+
+</Step>
+<Step title="Send a test">
+
+Open the channel's menu and choose **Send test** to check that your server answers.
+
+</Step>
+</Steps>
 
 A workspace can have up to 10 channels. The address and the secret are stored encrypted and never shown again. The channel list shows only a short, masked form of the address.
 
@@ -93,7 +111,6 @@ from flask import Flask, abort, request
 
 SECRET = os.environ["REACHLOOM_WEBHOOK_SECRET"].encode()
 app = Flask(__name__)
-
 
 @app.post("/reachloom")
 def reachloom():
