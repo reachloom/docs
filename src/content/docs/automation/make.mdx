@@ -1,0 +1,31 @@
+---
+title: "Make"
+description: "Use a Make custom webhook and HTTP modules to send Reachloom events to your apps and send opt-outs back."
+sidebar:
+  order: 2
+---
+
+## Blueprints
+
+Create a scenario, then use **Import Blueprint**.
+
+- [Replies and agreements to your CRM](https://my.reachloom.app/integrations/make-replies-to-crm.json)
+- [CRM opt-out into Reachloom](https://my.reachloom.app/integrations/make-crm-opt-out.json)
+
+A blueprint holds the shape of the scenario. After importing, create the webhook in the first module, and check each field before you switch the scenario on.
+
+## Receive events
+
+1. In Reachloom open **Settings → Notifications** and add a **Webhook** channel with the address your tool gives you. Copy the signing secret.
+2. Open the channel's menu, choose **CRM events**, and tick what you want.
+3. Create an API key under **Settings → Developer API** if the workflow also calls Reachloom.
+
+The replies blueprint passes only `reply.received` and `conversation.agreed` and sets `email`, `name`, `campaign` and `eventId`. Add your CRM module after it and match on `email`.
+
+## Check the signature
+
+The blueprint does not check it. To check it, turn on **JSON pass-through** and **Get request headers** in the webhook, then add a filter that compares the `x-reachloom-signature` header with `sha256=` followed by `sha256(timestamp + "." + body; "hex"; secret)`. Parse the JSON after the filter. Check every message before you trust it: [the signature](/api/webhooks#check-the-signature), a timestamp no older than 5 minutes, and an `id` you have not handled yet.
+
+## Send an opt-out back
+
+In the opt-out blueprint, put your API key in the HTTP module's `authorization` header and call the webhook from your CRM with an `email` field. The call is `add_do_not_contact`.

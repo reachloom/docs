@@ -1,6 +1,6 @@
 ---
 title: "What an agent can do"
-description: "Read and prepare work through MCP, with sending left in the dashboard."
+description: "Read, export and prepare work through MCP, with sending left in the dashboard."
 sidebar:
   order: 33
 ---
@@ -18,6 +18,11 @@ An MCP connection works in one workspace, for the person who allowed it or made 
 | First emails | Write up to 10 drafts per call, list recent emails, edit drafts, and take back queued emails |
 | Conversations | Sync replies, list conversations, read a thread, and save an answer as a draft |
 | Tasks | Check lead-search progress and results |
+| Exports | Page through prospects, contacts, replies and won links |
+
+## Make sending more careful
+
+A connection can add an address or domain to do not contact, pause a campaign, and set a person's time zone. It cannot undo the first two: only you can, in the app.
 
 Creating a campaign can start a search for 20 pages. Follow `searchTaskId` with `get_task` if it is returned. It is empty when AI is off, the ask is empty, no pages are left in the plan, or a search is already running.
 
@@ -43,6 +48,6 @@ Editing a queued email takes it back to a draft. A reply draft replaces any othe
 
 ## Calling it from other tools
 
-n8n, Zapier, and Make have no connector for Reachloom. Their recipes call `/mcp` over HTTP with an API key. See [Automation recipes](/ai/automation-recipes).
+n8n, Zapier, and Make have no connector for Reachloom. Their recipes call `/mcp` over HTTP with an API key. See [Automation and CRM](/automation).
 
 Every registered tool and its inputs are listed in the [tool reference](/api/tools).

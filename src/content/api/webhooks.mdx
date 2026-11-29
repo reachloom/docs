@@ -124,7 +124,7 @@ def reachloom():
 
 Answer quickly with a `2xx` status and do slow work afterwards. A slow answer counts as a failure after 8 seconds.
 
-## Two message shapes
+## Message shapes
 
 ### Events about a conversation
 
@@ -160,7 +160,7 @@ These messages hold the contact's address and words from other people. Keep them
 
 ### Updates
 
-Updates are about the workspace, not about one conversation. They use an envelope with an `id`. They never contain a contact's address.
+Updates are about the workspace, not about one conversation. They use an envelope with an `id`. They never contain a contact's address. [CRM events](#crm-events) use the same envelope and do.
 
 ```json
 {
@@ -202,13 +202,52 @@ Updates reach only channels with **Updates** switched on. That switch is off by 
 
 The weekly report exists as a message only for workspaces with at least one Updates channel. It is made on Monday at 09:00 in the workspace's time zone, for the previous Monday to Sunday, and once per week.
 
+## CRM events
+
+These send records to your CRM or sheet. Unlike updates, they **contain the contact's email address and name**. Only webhook channels have them, and each is off until you tick it: open the channel's menu and choose **CRM events**.
+
+| `type` | When | `status` holds |
+| --- | --- | --- |
+| `prospect.ready` | A page in a campaign gets a contact address | nothing |
+| `email.sent` | An email leaves | `pitch`, `nudge`, `reply` or `thanks` |
+| `reply.received` | A person writes back | The reply's intent, when known |
+| `conversation.agreed` | They say yes to the mention | nothing |
+| `link.won` | A link is found, or you mark it won | The page with the link |
+| `link.lost` | A watched link is removed | The page it was on |
+| `contact.suppressed` | An address or domain is added to do not contact | The reason |
+
+They use the update envelope. `data` always has `contactId`, `contactEmail`, `contactName`, `pageId`, `pageUrl`, `conversationId`, `campaignId`, `campaignName` and `status`; what does not apply is `null`. For a whole domain on the do-not-contact list, `contactEmail` holds the domain. No email text or subject is ever sent.
+
+```json
+{
+  "id": "evt_8a1d5c2e9f0b4a7c6d3e1f20",
+  "type": "conversation.agreed",
+  "version": 1,
+  "created": "2026-11-29T09:14:03.000Z",
+  "workspaceId": "WORKSPACE_ID",
+  "title": "They agreed",
+  "url": "https://my.reachloom.app/w/WORKSPACE_ID/inbox?open=t%3ATHREAD_ID",
+  "data": {
+    "contactId": "CONTACT_ID",
+    "contactEmail": "alex@example.com",
+    "contactName": "Alex",
+    "pageId": "PAGE_ID",
+    "pageUrl": "https://example.com/uptime-tools",
+    "conversationId": "THREAD_ID",
+    "campaignId": "CAMPAIGN_ID",
+    "campaignName": "Resource lists",
+    "status": null
+  }
+}
+```
+
 ## Duplicates
 
 Store the `id` of every update you handle and skip one you have seen. The `id` is the same for every channel and for every replay, so a retry or a **Send again** can reach you twice. The five conversation events have no `id`. A repeat of one of these carries the same `at`.
 
 ## Delivery log and sending again
 
-In **Settings → Notifications**, open a channel's menu (right-click the row, or use the ⋯ button) and choose **Delivery log**. It keeps the newest 20 finished deliveries of that channel. Each row shows the event, the HTTP status your server answered with, and a short reason when it failed. It never shows the message or the address. Older rows are deleted.
+In **Settings → Notifications**, open a channel's menu (right-click the row, or use the ⋯ button) and choose **Delivery log**. It keeps the newest 20 finished deliveries of that channel, or 100 when the channel has CRM events on. Each row shows the event, the HTTP status your server answered with, and a short reason when it failed. It never shows the message or the address. Older rows are deleted.
 
 **Send again** works on failed deliveries only. It sends the same message with the same `id` and starts the attempts again from zero. Nothing else in Reachloom is repeated: no email is sent and no campaign changes.
 
@@ -223,4 +262,4 @@ Steps in the demo: a failed delivery appears in the log, you press **Send again*
 ## Related pages
 
 - [Notifications](/account/notifications) for channels, events, and the weekly report.
-- [Automation recipes](/ai/automation-recipes) for n8n, Zapier, and Make.
+- [Automation and CRM](/automation) for n8n, Make, Zapier and CRM guides.

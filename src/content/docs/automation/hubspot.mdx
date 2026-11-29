@@ -1,0 +1,28 @@
+---
+title: "HubSpot"
+description: "Keep HubSpot contacts up to date with replies, agreements, won links and opt-outs from Reachloom."
+sidebar:
+  order: 4
+---
+
+There is no native HubSpot integration yet. Connect through [n8n](/automation/n8n), [Make](/automation/make) or [Zapier](/automation/zapier).
+
+## Reachloom to HubSpot
+
+1. Add a webhook channel and tick **Reply received**, **They agreed**, **Link won**, **Link lost** and **Do not contact**.
+2. In your tool, check the signature and skip repeated event ids.
+3. Use the HubSpot step that **creates or updates a contact** by email. HubSpot matches on the address, so one person stays one contact.
+
+| Reachloom event | In HubSpot |
+| --- | --- |
+| `reply.received` | Update the contact; add a note or a task. `status` is the reply's intent |
+| `conversation.agreed` | Change a property such as lifecycle stage, or create a deal |
+| `link.won` | Save `status`, which is the page with your link |
+| `link.lost` | Create a task to look at the page. `status` is that page |
+| `contact.suppressed` | Mark the contact as not to be emailed. `contactEmail` can be a whole domain |
+
+Create a deal only on `conversation.agreed` or `link.won`, and search for an open deal first, so one person does not get several.
+
+## HubSpot to Reachloom
+
+When a contact opts out in HubSpot, call `add_do_not_contact` with their address. See [Automation and CRM](/automation#calling-reachloom-from-an-http-step).

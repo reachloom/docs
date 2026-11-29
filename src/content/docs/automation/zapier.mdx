@@ -1,0 +1,38 @@
+---
+title: "Zapier"
+description: "Catch Reachloom events with Webhooks by Zapier, check the signature, and call Reachloom from a Zap."
+sidebar:
+  order: 3
+---
+
+Zapier templates need a published Zapier app, which Reachloom does not have yet. Build the Zap by hand with the steps below. **Webhooks by Zapier** and **Code by Zapier** may need a paid Zapier plan.
+
+## Receive events
+
+1. In Reachloom open **Settings → Notifications** and add a **Webhook** channel with the address your tool gives you. Copy the signing secret.
+2. Open the channel's menu, choose **CRM events**, and tick what you want.
+3. Create an API key under **Settings → Developer API** if the workflow also calls Reachloom.
+
+1. Trigger: **Webhooks by Zapier → Catch Raw Hook**. Its address goes into the Reachloom channel. Raw is needed for the signature.
+2. Action: **Code by Zapier** (JavaScript). Map `body`, `signature` (the `x-reachloom-signature` header), `timestamp` (`x-reachloom-timestamp`) and `secret` as input data:
+
+```js
+const crypto = require('crypto');
+const { body, signature, timestamp, secret } = inputData;
+const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(`${timestamp}.${body}`).digest('hex');
+if (signature !== expected) throw new Error('Bad signature');
+if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) throw new Error('Too old');
+const event = JSON.parse(body);
+return { id: event.id, type: event.type, ...event.data };
+```
+
+3. **Filter**: `type` is the event you want, for example `conversation.agreed`.
+4. Your CRM step: find or create the record by `contactEmail`.
+
+## Call Reachloom
+
+Use **Webhooks by Zapier → Custom Request**: method `POST`, address `https://my.reachloom.app/mcp`, the headers from [Automation and CRM](/automation#calling-reachloom-from-an-http-step), and this body to add an opt-out:
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"add_do_not_contact","arguments":{"value":"person@example.com","reason":"opt_out"}}}
+```

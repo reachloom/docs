@@ -1,0 +1,18 @@
+---
+title: "Backlink reporting"
+description: "Report won, changed and removed backlinks automatically with the weekly report, link events or list_placements."
+sidebar:
+  order: 8
+---
+
+There are three ways.
+
+| Way | Good for |
+| --- | --- |
+| The [weekly report](/account/notifications#updates-and-the-weekly-report) | A summary in Slack, Discord, email or a webhook, with no setup in other tools |
+| The `link.won` and `link.lost` [CRM events](/api/webhooks#crm-events) | A live log in a sheet or CRM |
+| The `list_placements` [tool](/api/tools#exports) | A full list on your own schedule |
+
+The [weekly backlink report](https://my.reachloom.app/integrations/n8n-weekly-report.json) workflow for n8n calls `list_placements` on Mondays. Each link has `sourceUrl`, `status` (`verified`, `changed`, `removed`, or `marked_won` for a win marked by hand), `linkText`, `rel`, `wonAt` and `lastCheckedAt`. It reads 100 links per page.
+
+Reachloom checks the links you won through it. It is not an index of every backlink to your site.

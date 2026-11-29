@@ -1,0 +1,18 @@
+---
+title: "Other CRMs, Airtable and Notion"
+description: "The same pattern works for Attio, Salesforce, Zoho CRM, Airtable and Notion: match by email and never create twice."
+sidebar:
+  order: 6
+---
+
+There are no native integrations for these yet. Connect through [n8n](/automation/n8n), [Make](/automation/make) or [Zapier](/automation/zapier), which all have steps for them.
+
+| Tool | Match on | Step to use |
+| --- | --- | --- |
+| Attio | Email address | Create or update a person (assert) |
+| Salesforce | Email | Search a lead or contact first, then update or create |
+| Zoho CRM | Email | Upsert a lead or contact |
+| Airtable | An `email` or `conversationId` field | Create or update a record |
+| Notion | An `email` property | Query the database first, then update or create a page |
+
+Tick only the [CRM events](/api/webhooks#crm-events) you need. Record replies and agreements from `reply.received` and `conversation.agreed`, links from `link.won` and `link.lost`, and restrictions from `contact.suppressed`.

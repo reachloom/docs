@@ -28,13 +28,27 @@ A mailbox that receives by [webhook](/publishing/incoming-webhooks) sends nothin
 
 Open **Settings → Sending** to choose the workspace's time zone, working days, and start and end hours. These settings control automatic sends and scheduled campaign work.
 
+**Days off.** Add holidays or other dates. Nothing is sent by itself on them.
+
+**The recipient's time zone.** When you know it, set it on the person in [People](/tools/people), import it with a `timezone` column in a CSV, or let a connected tool set it. Days, hours and days off are then read in their time zone. Otherwise the workspace's time zone is used. Reachloom does not guess it.
+
+**Start date.** A campaign can be given a start date on the [Schedule](/publishing/schedule) page.
+
 Manual sends with **Send now** or the reply box can go out outside the window and while the campaign is paused. They still obey contact rules and daily limits.
 
 ## Daily limits and spacing
 
 Each campaign and the workspace mailbox have a daily limit. Both default to 10 and can be set up to 50. The mailbox limit covers all campaigns together. Usage is checked over the last 24 hours.
 
-Automatic first emails and follow-ups are normally at least five minutes apart across the mailbox. Answers in an existing conversation do not wait for that gap.
+Automatic first emails and follow-ups from one mailbox are at least five minutes apart. You can change the number of minutes, and add an hourly limit per mailbox, which is off by default. Answers in an existing conversation do not wait for the gap.
+
+New conversations are shared over the campaign's mailboxes, the least used first. A conversation always stays on the mailbox that started it. A mailbox that is disconnected, paused or restricted is left out, and sends again when it is connected or switched back on.
+
+**Follow-ups first.** Answers and follow-ups that are due leave before new first emails, and a first email waits when it would use the room a due follow-up needs.
+
+## Domain cooldown
+
+After a first email to someone at a company, another person at the same domain waits 7 days. Change the number in **Settings → Sending**, or set 0 to turn it off. Free providers such as Gmail and Outlook are not counted. **Send now** tells you about the cooldown and lets you send anyway.
 
 An email can remain queued after its delay if the mailbox, working hours, limits, or billing prevent sending. Check its reason and the campaign's [Activity](/tools/activity).
 
@@ -60,7 +74,7 @@ Before an address is saved or an email is sent, Reachloom checks that it is writ
 
 ## Automatic pause
 
-Many bounces damage a mailbox. If 8% or more of the emails sent in the last 7 days bounced (with at least 10 sent), or 5 emails bounced within a day, Reachloom switches off every campaign that sends from the workspace's mailbox. Each campaign's [Activity](/tools/activity) says why, and you get an alert if you have set up [notifications](/account/notifications).
+Many bounces damage a mailbox. Two spam complaints within 7 days also pause sending, for mailboxes that report them. If 8% or more of the emails sent in the last 7 days bounced (with at least 10 sent), or 5 emails bounced within a day, Reachloom switches off every campaign that sends from the workspace's mailbox. Each campaign's [Activity](/tools/activity) says why, and you get an alert if you have set up [notifications](/account/notifications).
 
 Bounced addresses are already on your do-not-contact list. When you switch a campaign on again, Reachloom asks you to confirm and counts only new bounces. The workspace chat and MCP cannot switch a paused mailbox back on. Gmail, Outlook and SMTP do not report spam complaints, so bounces are the signal the pause uses. A mailbox with [delivery notifications](/publishing/incoming-webhooks#delivery-notifications) also records complaints and adds that person to your do-not-contact list.
 

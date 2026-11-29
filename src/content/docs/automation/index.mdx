@@ -1,0 +1,55 @@
+---
+title: "Automation and CRM"
+description: "Connect Reachloom to n8n, Make, Zapier, a CRM or a sheet with webhooks and the MCP endpoint."
+sidebar:
+  order: 50
+---
+
+Reachloom has no native n8n, Zapier, Make or CRM connector yet. It works with them through two things:
+
+- **Out of Reachloom:** [signed webhooks](/api/webhooks). A webhook channel can send [CRM events](/api/webhooks#crm-events) with the contact's address and record ids.
+- **Into Reachloom:** the [MCP endpoint](/api/overview), called from an HTTP step with an API key.
+
+## What a tool can do
+
+| It can | It cannot |
+| --- | --- |
+| Export prospects, contacts, replies and won links | Send or approve an email |
+| Add pages to a campaign | Switch a campaign on |
+| Pause a campaign | Lift a do-not-contact entry |
+| Add an address or domain to do not contact | Set a contact's email address |
+| Set a contact's time zone | Delete anything |
+
+## Guides
+
+- [n8n](/automation/n8n)
+- [Make](/automation/make)
+- [Zapier](/automation/zapier)
+- [HubSpot](/automation/hubspot)
+- [Pipedrive](/automation/pipedrive)
+- [Other CRMs, Airtable and Notion](/automation/crm)
+- [Google Sheets](/automation/google-sheets)
+- [Backlink reporting](/automation/backlink-reporting)
+
+## Calling Reachloom from an HTTP step
+
+Create an API key under **Settings → Developer API**. Then send:
+
+```
+POST https://my.reachloom.app/mcp
+authorization: Bearer YOUR_API_KEY
+content-type: application/json
+accept: application/json, text/event-stream
+```
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_prospects","arguments":{}}}
+```
+
+The answer's `result.content[0].text` is a JSON string: parse it once more. When `result.isError` is true, the text says why. Keep the key in the tool's credential store, never in the workflow text.
+
+## Avoiding duplicate records
+
+Every CRM event has a stable `id`, and its `data` carries `contactId`, `pageId` and `conversationId`. Skip an event `id` you have handled, and match records by email or by these ids so a CRM updates a record instead of making a new one. This is one-way: Reachloom does not read your CRM.
+
+You are responsible for what you copy into other tools. Only send the events you need.

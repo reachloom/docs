@@ -1,0 +1,18 @@
+---
+title: "Google Sheets"
+description: "Export Reachloom prospects to Google Sheets every day, and log won and lost links as they happen."
+sidebar:
+  order: 7
+---
+
+## Export prospects
+
+Import the [daily prospect export](https://my.reachloom.app/integrations/n8n-prospect-export.json) into n8n, then add a Google Sheets node after **One row each** with **Append or update row**, matching on the `id` column. In Make or Zapier, call `list_prospects` with `since` and follow `nextCursor`.
+
+Each record has `id`, `url`, `domain`, `title`, `email`, `contactName`, `status`, `whyFit`, `fitScore`, `campaign` and `changedAt`.
+
+For a one-time copy, open **Add pages** on a campaign and choose **Export CSV**.
+
+## Log won and lost links
+
+Use the [links to a sheet](https://my.reachloom.app/integrations/n8n-links-to-sheet.json) workflow and match on `conversationId`, so a link that is later removed updates its row.

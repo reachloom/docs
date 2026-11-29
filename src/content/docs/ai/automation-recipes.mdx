@@ -5,7 +5,7 @@ sidebar:
   order: 36
 ---
 
-Reachloom has no native n8n, Zapier or Make connector. These recipes use two things that exist: [signed webhooks](/api/webhooks) going out, and the [MCP endpoint](/api/overview) coming in. The recipes call `/mcp` over HTTP. MCP cannot create ideas, edit content sources, or switch campaigns on. Keep secrets in each tool's credential store, never in the workflow text.
+For ready-made workflows and CRM guides, see [Automation and CRM](/automation). Reachloom has no native n8n, Zapier or Make connector. These recipes use two things that exist: [signed webhooks](/api/webhooks) going out, and the [MCP endpoint](/api/overview) coming in. The recipes call `/mcp` over HTTP. MCP cannot create ideas, edit content sources, or switch campaigns on. Keep secrets in each tool's credential store, never in the workflow text.
 
 **Calling MCP from an HTTP step.** `POST https://my.reachloom.app/mcp` with headers `authorization: Bearer <workspace API key>`, `content-type: application/json` and `accept: application/json, text/event-stream`, and a JSON-RPC body: `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_content","arguments":{}}}`. The answer's `result.content[0].text` is JSON. Create the key under Settings → Developer API.
 

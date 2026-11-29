@@ -1,0 +1,34 @@
+---
+title: "n8n"
+description: "Import ready-made n8n workflows for replies, won links, prospect export, CRM opt-outs and a weekly backlink report."
+sidebar:
+  order: 1
+---
+
+## Ready-made workflows
+
+Download a file and use **Import from file** in n8n.
+
+| Workflow | What it does |
+| --- | --- |
+| [Replies and agreements to your CRM](https://my.reachloom.app/integrations/n8n-replies-to-crm.json) | One record per person who replied or agreed |
+| [Won and lost links to a sheet](https://my.reachloom.app/integrations/n8n-links-to-sheet.json) | One row when a link is won or removed |
+| [Daily prospect export](https://my.reachloom.app/integrations/n8n-prospect-export.json) | Pages changed in the last day |
+| [CRM opt-out into Reachloom](https://my.reachloom.app/integrations/n8n-crm-opt-out.json) | Your CRM calls it, the address is added to do not contact |
+| [Weekly backlink report](https://my.reachloom.app/integrations/n8n-weekly-report.json) | A summary line of won, removed and changed links |
+
+## Set up the webhook workflows
+
+1. In Reachloom open **Settings → Notifications** and add a **Webhook** channel with the address your tool gives you. Copy the signing secret.
+2. Open the channel's menu, choose **CRM events**, and tick what you want.
+3. Create an API key under **Settings → Developer API** if the workflow also calls Reachloom.
+
+Paste the signing secret into the **Sign it ourselves** node and activate the workflow. Use the **production** URL of the webhook node. The workflow checks the signature and the age of each message, and remembers the last 500 event ids. n8n keeps that memory only for active workflows, not for test runs.
+
+Then add your CRM or sheet node after the last node.
+
+## Set up the workflows that call Reachloom
+
+Create a **Header Auth** credential with name `Authorization` and value `Bearer YOUR_API_KEY`, and choose it in the HTTP Request node. The export reads 100 records at a time and follows `nextCursor` until it is empty.
+
+For the opt-out workflow, also give the **From your CRM** webhook its own Header Auth credential, so only your CRM can call it. Send it `{"email": "person@example.com"}`.

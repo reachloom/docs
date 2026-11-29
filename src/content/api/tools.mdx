@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-All tools act inside the workspace attached to the current key or OAuth connection. Tools prepare work but cannot send or approve email.
+All tools act inside the workspace attached to the current key or OAuth connection. Tools read, export, prepare work and make sending more careful. They cannot send or approve email.
 
 Every tool is marked with `destructiveHint: false` and `openWorldHint: false`. The **Read-only** column shows the tools that also set `readOnlyHint: true`: they change nothing.
 
@@ -41,7 +41,7 @@ Every tool is marked with `destructiveHint: false` and `openWorldHint: false`. T
 | Tool | Inputs | Result | Read-only |
 | --- | --- | --- | --- |
 | `write_emails` | `campaignId`; optional `count` | Drafting summary; count is 1–10, default 5 | No |
-| `list_emails` | None | Up to 40 recently updated emails, with IDs, kinds, states, bodies, and errors | Yes |
+| `list_emails` | Optional `since` | Up to 40 recently updated emails, with IDs, kinds, states, bodies, and errors. With `since`, up to 200 changed since then | Yes |
 | `edit_draft` | `emailId`; optional `subject`, `body` | Saves a draft; queued emails are taken back first | No |
 | `take_back_email` | `emailId` | Returns a queued email to a draft | No |
 
@@ -52,7 +52,7 @@ Every tool is marked with `destructiveHint: false` and `openWorldHint: false`. T
 | Tool | Inputs | Result | Read-only |
 | --- | --- | --- | --- |
 | `check_inbox` | None | Syncs tracked conversations for new replies | No |
-| `list_conversations` | None | Up to 60 conversations, with stage, intent, latest text, and `needsReply` | Yes |
+| `list_conversations` | Optional `since` | Up to 60 conversations, with stage, intent, latest text, and `needsReply`. With `since`, those with a message since then, out of the newest 300 | Yes |
 | `read_conversation` | `conversationId` | Messages and waiting answers; each message text is limited to 2,000 characters | Yes |
 | `draft_reply` | `conversationId`, `body` | Saves an answer as a draft and returns its `emailId` | No |
 
@@ -64,6 +64,27 @@ Every tool is marked with `destructiveHint: false` and `openWorldHint: false`. T
 - links to sites other than the workspace's site, its booking link, or the page's own domain.
 
 The tool refuses won or archived conversations. It replaces any other waiting draft or failed answer in the conversation. It refuses when an answer is queued, or when an answer written by the owner is waiting.
+
+## Exports
+
+| Tool | Inputs | Records | Read-only |
+| --- | --- | --- | --- |
+| `list_prospects` | optional `since`, `cursor`, `campaignId` | Pages with contact and status | Yes |
+| `list_contacts` | optional `since`, `cursor` | People, with `timezone` and `doNotContact` | Yes |
+| `list_replies` | optional `since`, `cursor` | Messages other people wrote, without their text | Yes |
+| `list_placements` | optional `since`, `cursor` | Won links and how each looks now | Yes |
+
+They answer `{ "items": [...], "nextCursor": "..." }`, 100 records at a time, the oldest change first. Pass `nextCursor` back as `cursor` until it is `null`. `since` is an ISO time. Each record has an `id` and `changedAt`.
+
+## Safe actions
+
+| Tool | Inputs | What it does |
+| --- | --- | --- |
+| `add_do_not_contact` | `value` (address or domain); optional `reason`: `opt_out` (default) or `manual` | Stops all email to it. Only a person can lift it, in the app |
+| `pause_campaign` | `campaignId` | Switches the campaign off. Only a person can switch it on |
+| `set_contact_timezone` | `email`, `timezone` | Sets an existing person's time zone, such as `Europe/Berlin`. Empty removes it |
+
+`add_do_not_contact` is limited to 300 calls an hour.
 
 ## Restrictions and limits
 
@@ -85,4 +106,4 @@ Separately, the endpoint allows 120 requests per minute for each person and work
 
 ## What MCP cannot do
 
-There are no tools for sending, approval, deleting, switching campaigns on, or managing settings. MCP also cannot create ideas, edit content sources, or switch a campaign on. Ideas and sources are managed in the dashboard under [Content](/tools/content).
+There are no tools for sending, approval, deleting, switching campaigns on, lifting a do-not-contact entry, or managing settings. MCP also cannot create ideas, edit content sources, or switch a campaign on. Ideas and sources are managed in the dashboard under [Content](/tools/content).

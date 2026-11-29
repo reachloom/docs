@@ -1,0 +1,20 @@
+---
+title: "Pipedrive"
+description: "Create Pipedrive people and deals from publishers who reply or agree in Reachloom, without duplicates."
+sidebar:
+  order: 5
+---
+
+There is no native Pipedrive integration yet. Connect through [n8n](/automation/n8n), [Make](/automation/make) or [Zapier](/automation/zapier).
+
+## Reachloom to Pipedrive
+
+1. Add a webhook channel and tick **Reply received**, **They agreed** and **Link won**.
+2. In your tool, check the signature and skip repeated event ids.
+3. **Search persons** by `contactEmail`. Create the person only when the search finds nothing.
+4. On `conversation.agreed`, search for an open deal of that person, and create one only when there is none.
+5. On `link.won`, move the deal to won and add `status` (the page with your link) as a note.
+
+## Pipedrive to Reachloom
+
+When someone asks to stop, call `add_do_not_contact`. See [Automation and CRM](/automation#calling-reachloom-from-an-http-step).

@@ -12,7 +12,7 @@ Reachloom exposes a remote [MCP](/ai/mcp) server at `https://my.reachloom.app/mc
 - [Background tasks](/api/jobs): follow lead searches with `get_task`.
 - [Webhooks](/api/webhooks): signed messages that Reachloom sends to your server.
 
-Every connection acts for one person in one workspace. Membership is checked when credentials are used. An agent can read and prepare outreach; approval, sending, starting campaigns, and destructive actions stay in the dashboard.
+Every connection acts for one person in one workspace. Membership is checked when credentials are used. An agent or automation can read, export, prepare outreach, pause a campaign and add to the do-not-contact list; approval, sending, starting campaigns, and destructive actions stay in the dashboard.
 
 Tool responses contain JSON as text. Expected errors return `isError: true` with a readable message. Unexpected errors return a generic message.
 
@@ -29,4 +29,4 @@ If the server is not running on the signed-in PostgreSQL runtime, it answers `50
 
 ## What MCP does not do
 
-MCP cannot create ideas, edit content sources, or switch campaigns on. Tools such as n8n, Zapier, and Make can call `/mcp` over HTTP: see [Automation recipes](/ai/automation-recipes).
+MCP cannot create ideas, edit content sources, or switch campaigns on. Tools such as n8n, Zapier, and Make can call `/mcp` over HTTP: see [Automation and CRM](/automation).
