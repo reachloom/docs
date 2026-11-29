@@ -1,0 +1,56 @@
+---
+title: "Set up Cloudflare Email Routing"
+description: "Receive replies with Cloudflare Email Routing and an Email Worker, with any SMTP service for sending."
+sidebar:
+  order: 21.7
+---
+
+Cloudflare Email Routing receives your mail and hands it to a Worker, which signs it and sends it to Reachloom:
+
+- **Sending:** any SMTP service, such as [Amazon SES](/publishing/amazon-ses), [SendGrid](/publishing/sendgrid) or your own server.
+- **Receiving:** Email Routing → an Email Worker → Reachloom.
+
+Do not use Cloudflare's own Email Sending for outreach. Cloudflare says it is [for transactional email only](https://developers.cloudflare.com/email-service/reference/faq/).
+
+## Before you start
+
+- A domain that uses Cloudflare DNS.
+- A way to send from the same address over SMTP.
+- A verified destination address you control, as a backup.
+
+Email Routing needs Cloudflare's MX records. If `example.com` already has Google Workspace, Microsoft 365 or other mailboxes, enabling it there can stop them from receiving. Use a subdomain such as `reply.example.com`.
+
+## 1. Connect the mailbox
+
+1. Open **Settings → Mailbox → Connect mailbox → Other (SMTP)** and enter your sending server.
+2. Choose **Incoming webhook** and **Cloudflare Email Routing**, then **Connect**.
+3. Copy the webhook address and the signing secret. The secret is shown once.
+
+## 2. Create the Worker
+
+1. In Cloudflare, create a Worker and replace its code with [cloudflare-email-worker.js](https://my.reachloom.app/integrations/cloudflare-email-worker.js).
+2. Add the secrets `REACHLOOM_WEBHOOK_URL` and `REACHLOOM_SECRET`.
+3. Add `BACKUP_ADDRESS` with your verified destination. Mail goes there if Reachloom cannot take it.
+4. Optional: set `KEEP_COPY` to `true` to forward every email to the backup too. This keeps your attachments.
+
+## 3. Route your address
+
+Enable **Email Routing** for the domain or subdomain, then add a rule: your address → **Send to a Worker** → your Worker.
+
+## 4. Test
+
+Open the mailbox in **Settings → Mailbox** and choose **Send test email**. Campaigns send nothing by themselves until an email has arrived through the webhook.
+
+## Delivery notifications
+
+Email Routing only receives. Bounces and complaints come from the service you send with: see [Amazon SES](/publishing/amazon-ses#3-delivery-notifications) or [SendGrid](/publishing/sendgrid#4-delivery-notifications).
+
+## If something fails
+
+| What you see | Check |
+| --- | --- |
+| Wrong signature | The secret in the Worker |
+| No email at all | Email Routing is enabled, the MX records exist and the rule is on |
+| Large emails fail | Email Routing takes up to 25 MiB. The free Workers plan has tight CPU limits |
+
+Files and embedded images are removed when mail arrives. Reachloom does not keep or send attachments.

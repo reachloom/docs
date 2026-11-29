@@ -1,0 +1,60 @@
+---
+title: "Set up Amazon SES"
+description: "Send with Amazon SES and receive replies and delivery notifications by webhook."
+sidebar:
+  order: 21.5
+---
+
+SES sends your mail and also receives it. It has no IMAP, so mail comes back to Reachloom through an [incoming webhook](/publishing/incoming-webhooks):
+
+- **Sending:** Reachloom → SES over SMTP.
+- **Receiving:** SES → your S3 bucket → a Lambda function → Reachloom.
+- **Delivery notifications:** SES → SNS → the same function.
+
+AWS does not allow unsolicited mass email. Read the [AWS Acceptable Use Policy](https://aws.amazon.com/aup/) and the [sending review rules](https://docs.aws.amazon.com/ses/latest/dg/faqs-enforcement.html) before you send outreach. AWS can review or pause your account.
+
+## Before you start
+
+- A domain, or better a subdomain such as `mail.example.com`, where you can edit DNS.
+- SES **production access**. In the sandbox, SES only sends to verified addresses.
+- A [region where SES receives email](https://docs.aws.amazon.com/general/latest/gr/ses.html). Not every region does.
+
+## 1. Sending
+
+1. In SES, verify your domain and publish the DKIM records. Add SPF and DMARC.
+2. Under **SMTP settings**, create SMTP credentials. These are not your AWS access keys.
+3. In Reachloom, open **Settings → Mailbox → Connect mailbox → Other (SMTP)** and choose the **Amazon SES (sending)** provider. Change the region in the server name.
+4. Enter your address, the SMTP user name and password.
+5. Choose **Incoming webhook** and **Amazon SES**, then **Connect**.
+6. Copy the webhook address and the signing secret. The secret is shown once.
+
+## 2. Receiving
+
+Changing the MX record moves all mail for that name to SES. Use a subdomain if the domain already has mailboxes.
+
+1. Add the MX record `10 inbound-smtp.<region>.amazonaws.com`.
+2. Create an S3 bucket for incoming mail, let SES write to it, and add a rule that deletes old objects.
+3. Create a Lambda function (Node.js 20 or newer) with the code in [aws-ses-lambda.mjs](https://my.reachloom.app/integrations/aws-ses-lambda.mjs). Set `REACHLOOM_WEBHOOK_URL` and `REACHLOOM_SECRET`. Give it `s3:GetObject` on the bucket and a timeout of at least 30 seconds.
+4. Add an S3 trigger for **object created** on the bucket.
+5. In SES **Email receiving**, create a receipt rule for your address that delivers to the bucket, and activate the rule set.
+
+## 3. Delivery notifications
+
+1. Create an SNS topic and subscribe the same function to it.
+2. Create a configuration set with an event destination for **Delivery, Bounce, Complaint, Reject and DeliveryDelay** that points to the topic.
+3. Make it the default configuration set of your verified identity.
+
+## 4. Test
+
+Open the mailbox in **Settings → Mailbox** and choose **Send test email**. It leaves through SES and must come back through your webhook. Campaigns send nothing by themselves until an email has arrived this way.
+
+## If something fails
+
+| What you see | Check |
+| --- | --- |
+| 401 in the Lambda log | The secret in the function is wrong or old |
+| Nothing in S3 | The MX record, the active rule set and the bucket policy |
+| A file in S3 but nothing in Reachloom | The Lambda log |
+| Mail that failed | Add a dead-letter queue to the function and run it again later. Nothing is stored twice |
+
+Files and embedded images are removed when mail arrives. Reachloom does not keep or send attachments.

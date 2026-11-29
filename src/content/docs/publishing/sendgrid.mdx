@@ -1,0 +1,65 @@
+---
+title: "Set up SendGrid"
+description: "Send with Twilio SendGrid and receive replies and delivery notifications by webhook."
+sidebar:
+  order: 21.6
+---
+
+SendGrid sends your mail over SMTP. Replies come in through its Inbound Parse feature. SendGrid cannot sign requests the way Reachloom expects, so a small Cloudflare Worker sits between them:
+
+- **Sending:** Reachloom → SendGrid over SMTP.
+- **Receiving:** SendGrid Inbound Parse → the Worker → Reachloom.
+- **Delivery notifications:** SendGrid Event Webhook → the same Worker.
+
+Check that your use case is allowed under the [Twilio Acceptable Use Policy](https://www.twilio.com/en-us/legal/aup) before you send outreach.
+
+## Before you start
+
+- A SendGrid account with your domain authenticated.
+- A subdomain for replies, such as `mail.example.com`. SendGrid takes all mail for the name you give it.
+- A Cloudflare account for the Worker. The free plan is enough for small volumes.
+
+## 1. Sending
+
+1. In SendGrid, create an API key with **Mail Send** access.
+2. In Reachloom, open **Settings → Mailbox → Connect mailbox → Other (SMTP)** and choose the **SendGrid (sending)** provider.
+3. Enter your address. The user name is the word `apikey` and the password is the API key.
+4. Choose **Incoming webhook** and **SendGrid**, then **Connect**.
+5. Copy the webhook address and the signing secret. The secret is shown once.
+
+In SendGrid's tracking settings, switch off click, open and subscription tracking. Otherwise SendGrid changes your links and adds its own content to the email.
+
+## 2. The bridge Worker
+
+1. In Cloudflare, create a Worker and replace its code with [sendgrid-bridge-worker.js](https://my.reachloom.app/integrations/sendgrid-bridge-worker.js).
+2. Add three secrets: `REACHLOOM_WEBHOOK_URL`, `REACHLOOM_SECRET`, and `BRIDGE_KEY`, a long random value you make up.
+3. Your bridge address is `https://<your-worker>.workers.dev/?key=<BRIDGE_KEY>`. Keep it private.
+
+## 3. Receiving
+
+1. Add the MX record `10 mx.sendgrid.net` to your reply subdomain. The address you send from must be on this name.
+2. In SendGrid, open **Settings → Inbound Parse → Add Host & URL**.
+3. Enter the subdomain and your bridge address.
+4. Switch on **POST the raw, full MIME message**. The bridge needs it.
+
+## 4. Delivery notifications
+
+1. Open **Settings → Mail Settings → Event Webhook** and add your bridge address.
+2. Select **Delivered, Bounced, Dropped, Deferred** and **Spam Reports**.
+
+SendGrid names each email with the `smtp-id` field, and Reachloom matches it to the email it sent. After your first send, open the mailbox's **Activity** and check that the notification was matched.
+
+## 5. Test
+
+Open the mailbox in **Settings → Mailbox** and choose **Send test email**. Campaigns send nothing by themselves until an email has arrived through the webhook.
+
+## If something fails
+
+| What you see | Check |
+| --- | --- |
+| 404 from the Worker | The `key` in the address does not match `BRIDGE_KEY` |
+| "Raw message missing" in the Worker log | Switch on **POST the raw, full MIME message** |
+| "Reachloom answered 401" | The signing secret is wrong or old |
+| Mail that failed | SendGrid tries again for up to 3 days, then drops it |
+
+Files and embedded images are removed when mail arrives. Reachloom does not keep or send attachments.

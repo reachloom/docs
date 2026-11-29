@@ -7,7 +7,7 @@ sidebar:
 
 An [SMTP mailbox](/publishing/smtp) can receive by webhook: your own email service posts each message to Reachloom. You need no mailbox subscription and no IMAP. This is not the same as the outgoing webhooks in [Notifications](/account/notifications), which tell your systems what happened.
 
-Guides: [Cloudflare Email Routing](https://reachloom.app/blog/cloudflare-email-routing-inbox/), [Amazon SES](https://reachloom.app/blog/aws-ses-without-imap/), [your own system](https://reachloom.app/blog/connect-custom-email-infrastructure/).
+Setup guides: [Amazon SES](/publishing/amazon-ses), [SendGrid](/publishing/sendgrid), [Cloudflare Email Routing](/publishing/cloudflare-email-routing). For your own system, use the [request format](#request-format) below.
 
 ## Connect
 
@@ -22,11 +22,12 @@ Campaigns send nothing by themselves from this mailbox until an email has arrive
 
 Choose a mailbox in **Settings → Mailbox** to open its page.
 
+- The page draws how mail goes out and comes in, with a line that is green when it works, yellow while waiting and red when something is wrong. Press **Settings** under a drawing to change it.
 - **Receiving** shows the status, the last email received and the last problem.
 - **New secret** keeps the old one working for 24 hours, or drops it at once.
 - **New address** replaces the address and the secret. The old address stops working at once.
 - **Switch off** refuses every request until you switch it on again.
-- **Recent activity** lists the latest requests and what happened to them. A failed one can be retried or discarded.
+- **Activity** lists the latest requests and what happened to them. A failed one can be retried or discarded.
 
 ## Request format
 

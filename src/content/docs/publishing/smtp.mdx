@@ -12,7 +12,7 @@ Use this for any address that can send over SMTP. Open **Settings → Mailbox**,
 
 ## Fill in the form
 
-1. Choose a **Provider**. Zoho Mail, Fastmail, iCloud Mail, and Yahoo Mail fill in the servers and ports for you. Choose **Other** for your own domain and enter them yourself.
+1. Choose a **Provider**. Zoho Mail, Fastmail, iCloud Mail, Yahoo Mail, Amazon SES, and SendGrid fill in the servers and ports for you. Choose **Other** for your own domain and enter them yourself.
 2. Enter the **Email address** to send from.
 3. Enter the **User name**. It is usually the email address.
 4. Enter the **Password**. For most providers this must be an app password, not your normal password. Each provider's note on the form says where to create one.
@@ -33,7 +33,7 @@ The password is stored encrypted and is never shown again or sent back to your b
 
 ## Receive by webhook
 
-Choose **Incoming webhook** in the form, then copy the webhook address and the signing secret. The secret is shown once. Follow the guide for [Cloudflare Email Routing](https://reachloom.app/blog/cloudflare-email-routing-inbox/), [Amazon SES](https://reachloom.app/blog/aws-ses-without-imap/) or [your own system](https://reachloom.app/blog/connect-custom-email-infrastructure/).
+Choose **Incoming webhook** in the form, then copy the webhook address and the signing secret. The secret is shown once. Follow the setup guide for [Amazon SES](/publishing/amazon-ses), [SendGrid](/publishing/sendgrid) or [Cloudflare Email Routing](/publishing/cloudflare-email-routing). For your own system, see the [request format](/publishing/incoming-webhooks#request-format).
 
 Campaigns send nothing by themselves from the mailbox until an email has arrived through the webhook. Open the mailbox to see both directions and recent activity, send a test, rotate the secret, switch receiving off or make a new address. See [incoming webhooks](/publishing/incoming-webhooks).
 
