@@ -32,7 +32,7 @@ Open **Settings → Sending** to choose the workspace's time zone, working days,
 
 **The recipient's time zone.** When you know it, set it on the person in [People](/tools/people), import it with a `timezone` column in a CSV, or let a connected tool set it. Days, hours and days off are then read in their time zone. Otherwise the workspace's time zone is used. Reachloom does not guess it.
 
-**Start date.** A campaign can be given a start date on the [Schedule](/publishing/schedule) page.
+**Start date.** On a campaign's **Automation** screen, open the **Send email** step and set **Do not start before**.
 
 Manual sends with **Send now** or the reply box can go out outside the window and while the campaign is paused. They still obey contact rules and daily limits.
 
@@ -51,6 +51,15 @@ New conversations are shared over the campaign's mailboxes, the least used first
 After a first email to someone at a company, another person at the same domain waits 7 days. Change the number in **Settings → Sending**, or set 0 to turn it off. Free providers such as Gmail and Outlook are not counted. **Send now** tells you about the cooldown and lets you send anyway.
 
 An email can remain queued after its delay if the mailbox, working hours, limits, or billing prevent sending. Check its reason and the campaign's [Activity](/tools/activity).
+
+## When will it leave
+
+- **In the Inbox**, a queued first email shows about when it will leave. Open it to see why it is waiting, and use **Move to another time** in the ⋮ menu, or **Take back**.
+- **In a conversation**, a queued follow-up or answer shows the same, with a **Move** button.
+- **On a campaign**, the **Send email** step in **Automation** says about when the last first email will leave.
+- **In Settings → Mailbox**, you see what each mailbox has sent today out of its limit.
+
+Times are estimates. Replies arrive, mailboxes disconnect and warm-ups move, so the sending rules decide at the moment of sending. No time is shown while a campaign is paused, or when it would be more than 60 days away.
 
 ## What every first email contains
 
