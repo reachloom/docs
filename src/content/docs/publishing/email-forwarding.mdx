@@ -1,0 +1,39 @@
+---
+title: "Receive replies by forwarding"
+description: "Forward your mail to a Reachloom address, with no mailbox sign-in and no webhook to set up."
+sidebar:
+  order: 21.35
+---
+
+If your email system can forward mail, you can send replies to Reachloom with one address. Sending still works over SMTP.
+
+## Before you start
+
+- An SMTP service that can send as your address.
+- A way to forward mail for that address, such as your email provider's forwarding or your domain's email routing.
+
+## 1. Connect the mailbox
+
+In Reachloom, open **Settings → Mailboxes → Connect mailbox → Other (SMTP)**. Enter your sending details. When asked how replies arrive, choose **Incoming webhook**, then **Reachloom forwarding address**.
+
+Reachloom shows an address that starts with `in-`. Copy it. Keep it private: anyone who knows it can send mail into your Inbox.
+
+## 2. Forward your mail to it
+
+Set your email system to forward mail for your address to the Reachloom address.
+
+Many providers first send a confirmation email to the new address. It appears in your Reachloom **Inbox**. Open it and follow what it says.
+
+## 3. Test it
+
+Open the mailbox in Reachloom and press **Test**. Reachloom sends an email from your address to itself and waits for your forwarding to bring it back.
+
+Some providers do not forward an email you send to yourself. In that case the first forwarded email from someone else completes the setup.
+
+Until then, campaigns send nothing by themselves from this mailbox, so a reply or an opt-out is never missed.
+
+## Limits
+
+- Messages up to 25 MB.
+- Attachments and embedded images are not kept.
+- If the address was shared by mistake, press **New address** on the mailbox and change your forwarding.
