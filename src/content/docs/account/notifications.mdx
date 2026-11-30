@@ -13,6 +13,10 @@ Choose **Slack**, **Discord**, **Webhook**, or **Email**, enter the details requ
 
 A new workspace already has an **Email** channel to your account address, added when you finish setup. Remove it if you do not want these emails. A yes sends one email, **They agreed**, not a second one for the reply.
 
+## A channel's page
+
+Choose a channel in the list to open its page. It shows where messages go and what the channel receives. **Delivery logs** opens the list of messages sent to it. **Test** sends a sample message. **Edit** in the menu opens its settings: reply text, updates and, for a webhook, CRM events and the signing secret. Press **Save** to store changes.
+
 ## Choose events
 
 | Event | When it happens |
@@ -65,9 +69,9 @@ The [Webhooks](/api/webhooks) page has the full payloads, the event types, and c
 ## Secret, delivery log and sending again
 
 - **Rotate signing secret** makes a new secret and shows it once. The old one stops working immediately.
-- **Delivery log** lists the newest 20 messages of a channel with the answer your server gave (the HTTP status) and why a failed one failed. Older ones are deleted.
+- **Delivery logs** lists the newest 20 messages of a channel with the answer your server gave (the HTTP status) and why a failed one failed. Older ones are deleted.
 - **Send again** on a failed message sends that same message again with the same `id` and starts its attempts again. It works on failed messages only. Nothing else in Reachloom is repeated.
 
-To open the log, right-click a channel (or use its ⋯ button) and choose **Delivery log**. In the demo, a failed delivery is sent again and then shows as Sent.
+To open the logs, press **Delivery logs** on the channel's page. You can also right-click a channel in the list (or use its ⋯ button) and choose **Delivery logs**. In the demo, a failed delivery is sent again and then shows as Sent.
 
 <Demo name="webhook-log" alt="The delivery log of a webhook channel: a failed delivery is sent again and then shows as Sent." caption="A failed delivery, Send again, Sent." />
