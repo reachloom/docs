@@ -12,6 +12,8 @@ Cloudflare Email Routing receives your mail and hands it to a Worker, which sign
 
 Do not use Cloudflare's own Email Sending for outreach. Cloudflare says it is [for transactional email only](https://developers.cloudflare.com/email-service/reference/faq/).
 
+If you do not need a copy of your mail anywhere else, [forwarding to a Reachloom address](/publishing/email-forwarding) is simpler: no Worker and no signing secret.
+
 If you send with Amazon SES, the [Terraform example](https://github.com/reachloom/terraform-examples/tree/main/aws-ses) creates the Worker, the routing rule and the delivery notifications for you.
 
 ## Before you start

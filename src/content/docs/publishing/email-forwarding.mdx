@@ -24,13 +24,37 @@ Set your email system to forward mail for your address to the Reachloom address.
 
 Many providers first send a confirmation email to the new address. It appears in your Reachloom **Inbox**. Open it and follow what it says.
 
+## Example: Cloudflare Email Routing
+
+Use this if your domain is on Cloudflare. The examples use `hello@example.com`.
+
+Email Routing needs Cloudflare's MX records. If the domain already has mailboxes, such as Google Workspace or Microsoft 365, enabling it can stop them from receiving.
+
+1. In Cloudflare, open **Email Routing** for your domain and enable it, if it is not on yet.
+2. Open **Destination addresses** and add your `in-…@reachloom.app` address. Cloudflare sends it a confirmation email.
+3. In Reachloom, open **Inbox**. Open the email from Cloudflare, copy the link after **Verify email address** into your browser, and confirm. Copy the whole link: it is long and shown as plain text.
+4. Back in Cloudflare, open **Routing rules**. Create a rule that sends `hello@example.com` to the `in-…` address. If the address already has a rule, change its destination.
+
+A rule has one destination. Mail that you forward to Reachloom no longer arrives where the rule sent it before. If you need a copy in another inbox too, use an [Email Worker](/publishing/cloudflare-email-routing) instead of a forwarding address.
+
+If you use Terraform, the [forwarding example](https://github.com/reachloom/terraform-examples/tree/main/cloudflare-forwarding) creates the destination address and the rule.
+
 ## 3. Test it
 
-Open the mailbox in Reachloom and press **Test**. Reachloom sends an email from your address to itself and waits for your forwarding to bring it back.
+Open the mailbox in Reachloom and press **Test**. Reachloom sends an email from your address to itself and waits for your forwarding to bring it back. This can take a minute or two. **Receiving** then shows **Working**.
+
+The test email is only a check, so it does not appear in your Inbox. It is listed under **Activity** on the mailbox.
 
 Some providers do not forward an email you send to yourself. In that case the first forwarded email from someone else completes the setup.
 
 Until then, campaigns send nothing by themselves from this mailbox, so a reply or an opt-out is never missed.
+
+## If nothing arrives
+
+- Check that the rule or forwarding setting points to the exact `in-…` address of this mailbox.
+- Check that your provider shows the address as confirmed.
+- Look at your provider's email log. In Cloudflare, **Email Routing → Activity log** shows where each email went.
+- If you pressed **New address** on the mailbox, change your forwarding to the new one.
 
 ## Limits
 

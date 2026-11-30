@@ -44,6 +44,7 @@
     "/publishing/cloudflare-email-routing",
     "/publishing/contacts-and-authority",
     "/publishing/conversations",
+    "/publishing/email-forwarding",
     "/publishing/gmail",
     "/publishing/incoming-webhooks",
     "/publishing/link-monitoring",
