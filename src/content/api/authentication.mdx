@@ -212,7 +212,7 @@ A key belongs to its workspace and the person who created it. It stops working i
 
 ## Access and limits
 
-Both credentials use one workspace and the same preparation tools. They can read data, prepare campaigns and pages, and write drafts. They cannot send, approve, switch campaigns on, delete data, or manage settings. There is one OAuth scope, `mcp`. Workspace membership and usage limits still apply.
+Both credentials use one workspace and the same preparation tools. They can read data, prepare campaigns and pages, write drafts, and delete ideas, content and work that never sent anything. They cannot send, approve, switch campaigns on, delete conversations or sent emails, or manage settings. There is one OAuth scope, `mcp`. Workspace membership and usage limits still apply.
 
 | Limit | Value |
 |---|---|
@@ -222,7 +222,7 @@ Both credentials use one workspace and the same preparation tools. They can read
 
 When you go over one of these limits, Reachloom answers HTTP `429` with a `retry-after` header (`60` for the per-minute limits, including the token endpoint, and `3600` for client registrations).
 
-Five MCP tools have an extra hourly limit. That one is not an HTTP error: the call succeeds and returns a tool error, `Too many requests of this kind this hour. Wait and try again.` See the [tool reference](/api/tools#restrictions-and-limits).
+Several MCP tools have an extra hourly limit. That one is not an HTTP error: the call succeeds and returns a tool error, `Too many requests of this kind this hour. Wait and try again.` See the [tool reference](/api/tools#restrictions-and-limits).
 
 ## Keep credentials safe
 

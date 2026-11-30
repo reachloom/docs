@@ -5,9 +5,9 @@ sidebar:
   order: 2
 ---
 
-All tools act inside the workspace attached to the current key or OAuth connection. Tools read, export, prepare work and make sending more careful. They cannot send or approve email.
+All tools act inside the workspace attached to the current key or OAuth connection. Tools read, export, prepare work, make sending more careful and delete ideas, content and work that never sent anything. They cannot send or approve email.
 
-Every tool is marked with `destructiveHint: false` and `openWorldHint: false`. The **Read-only** column shows the tools that also set `readOnlyHint: true`: they change nothing.
+Every tool is marked with `openWorldHint: false`. Only the [delete tools](#deleting) have `destructiveHint: true`. The **Read-only** column shows the tools that also set `readOnlyHint: true`: they change nothing.
 
 ## Workspace and campaigns
 
@@ -15,7 +15,8 @@ Every tool is marked with `destructiveHint: false` and `openWorldHint: false`. T
 | --- | --- | --- | --- |
 | `get_status` | None | Product profile, mailbox status, campaign counts, email states | Yes |
 | `list_campaigns` | None | Campaign IDs, brief, on/off state, review setting, and `canBeChangedHere` | Yes |
-| `list_content` | None | `{ "pages": [...] }`: the newest 100 pages found from your feeds and sitemaps, each with `id`, `url`, `title`, `type`, `availability` | Yes |
+| `list_content` | None | `{ "pages": [...], "sources": [...] }`: the newest 100 pages found from your feeds and sitemaps, each with `id`, `url`, `title`, `type`, `availability`; and the watched sources with `id`, `url`, `kind`, `status` | Yes |
+| `list_ideas` | None | `{ "ideas": [...] }`: the newest 100 campaign ideas with `id`, `title`, `kind`, `rationale`, `status`, `campaignId` | Yes |
 | `create_campaign` | `name`, `kind`, `ask`; optional `contentAssetId` | `{ id, name, ask, on, searchTaskId }`. The campaign is paused and requires review | No |
 | `update_brief` | `campaignId`; optional `ask`, `target`, `angle`, `exclusions` | Updated brief fields | No |
 
@@ -29,7 +30,7 @@ Every tool is marked with `destructiveHint: false` and `openWorldHint: false`. T
 
 | Tool | Inputs | Result | Read-only |
 | --- | --- | --- | --- |
-| `list_pages` | `campaignId` | Up to 200 pages with `url`, `title`, `contactName`, `email`, `status`, `fitScore`, `whyFit`, `authorityScore`, `authorityStatus` | Yes |
+| `list_pages` | `campaignId` | Up to 200 pages with `id`, `url`, `title`, `contactName`, `email`, `status`, `fitScore`, `whyFit`, `authorityScore`, `authorityStatus` | Yes |
 | `add_pages` | `campaignId`, `urls` | Add up to 50 web addresses, each at most 500 characters. Returns a summary: `added`, `duplicates`, `invalid`, and `invalidExamples`. No contact email input | No |
 | `find_leads` | `campaignId`; optional `count`, `focus` | `taskId`, or an existing running task with `alreadyRunning: true` | No |
 | `get_task` | `taskId` | Status, total, result, and error | Yes |
@@ -86,11 +87,25 @@ They answer `{ "items": [...], "nextCursor": "..." }`, 100 records at a time, th
 
 `add_do_not_contact` is limited to 300 calls an hour.
 
+## Deleting
+
+| Tool | Inputs | What it does |
+| --- | --- | --- |
+| `delete_pages` | `campaignId`, `pageIds` (1–100, from `list_pages`) | Deletes pages and their unsent drafts. Returns `{ deleted, kept, notFound }`; each kept page says `why` |
+| `delete_draft` | `emailId` | Deletes an unsent campaign draft. Refuses sent or queued emails and drafts you wrote |
+| `delete_campaign` | `campaignId` | Deletes a paused campaign that never sent anything |
+| `delete_contact` | `contactId` (from `list_contacts`) | Deletes a person. Refuses anyone with conversations or on do not contact |
+| `delete_idea` | `ideaId` (from `list_ideas`) | Deletes any idea. A campaign made from it stays |
+| `delete_content_page` | `contentAssetId` (from `list_content`) | Deletes a page of your site from Content |
+| `delete_content_source` | `sourceId` (from `list_content`) | Stops watching a feed or sitemap. Found pages stay |
+
+Deleting cannot be undone. Each of these tools is limited to a shared 100 calls an hour.
+
 ## Restrictions and limits
 
 `update_brief`, `add_pages`, `find_leads`, and `write_emails` refuse a campaign that is on and sends without review. Pause it or enable **Review before sending** in the app first.
 
-Five tools have an hourly limit for each person and workspace. The window is a fixed clock hour, so the count starts again at the top of the hour.
+Several tools have an hourly limit for each person and workspace. The window is a fixed clock hour, so the count starts again at the top of the hour.
 
 | Action | Hourly limit |
 | --- | --- |
@@ -99,6 +114,7 @@ Five tools have an hourly limit for each person and workspace. The window is a f
 | Find leads | 10 |
 | Write emails | 10 |
 | Check inbox | 20 |
+| Delete (all delete tools together) | 100 |
 
 Going over an hourly limit is a tool error, not an HTTP error. The call succeeds at the HTTP level and returns `isError: true` with the text `Too many requests of this kind this hour. Wait and try again.`
 
@@ -106,4 +122,4 @@ Separately, the endpoint allows 120 requests per minute for each person and work
 
 ## What MCP cannot do
 
-There are no tools for sending, approval, deleting, switching campaigns on, lifting a do-not-contact entry, or managing settings. MCP also cannot create ideas, edit content sources, or switch a campaign on. Ideas and sources are managed in the dashboard under [Content](/tools/content).
+There are no tools for sending, approval, deleting conversations or sent emails, switching campaigns on, lifting a do-not-contact entry, or managing settings. MCP also cannot create ideas, edit content sources, or switch a campaign on. Ideas and sources are managed in the dashboard under [Content](/tools/content).

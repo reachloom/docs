@@ -28,9 +28,24 @@ Creating a campaign can start a search for 20 pages. Follow `searchTaskId` with 
 
 A campaign that promotes one page counts only a link to that page as a win. Pass `contentAssetId` from `list_content` to `create_campaign` to make one.
 
+## Delete
+
+A connection can clean up ideas, content, and work that never reached anybody. Deleting cannot be undone.
+
+| Area | What the agent can delete | What is kept |
+| --- | --- | --- |
+| Pages | Up to 100 per call, with their unsent drafts | Pages with a conversation, a sent email, an email you wrote or approved, or marked as contacted |
+| Drafts | One unsent campaign draft per call | Sent and approved emails, and drafts you wrote |
+| Campaigns | A paused campaign that never sent anything | Anything with sent or approved email, conversations, or your own drafts |
+| People | One person per call, with unsent drafts to them | People with conversations, on do not contact, or with an email you wrote or approved |
+| Ideas | Any idea, also one you wrote. A campaign made from it stays | The campaign |
+| Content | A page of your site, or a feed or sitemap | Pages already found stay when a source goes; campaigns keep the address they promote |
+
+A later search can find a deleted page again, and a watched feed or sitemap can bring a content page back.
+
 ## What it cannot do
 
-The MCP server has no tools to send or approve email, switch campaigns on, mark wins, archive conversations, delete data, lift exclusions, or manage members, billing, or credentials.
+The MCP server has no tools to send or approve email, switch campaigns on, mark wins, archive conversations, delete conversations or sent emails, lift exclusions, or manage members, billing, or credentials.
 
 MCP cannot create ideas, edit content sources, or switch a campaign on. Do those in the dashboard under [Content](/tools/content) and on the campaign.
 
