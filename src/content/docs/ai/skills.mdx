@@ -1,0 +1,81 @@
+---
+title: "Skills for your agent"
+description: "Install the Reachloom skills so your AI agent writes a good product profile and campaign brief."
+sidebar:
+  label: "Agent skills"
+  order: 38
+---
+
+Reachloom writes every email from a few short texts: the product description and notes of your workspace, and the ask, target, angle and exclusions of a campaign. An agent can fill these in through [MCP](/ai/mcp), but it does not know what makes a good one. The Reachloom skills tell it.
+
+The skills are free and open source: [reachloom/agent-skills](https://github.com/reachloom/agent-skills) on GitHub. They give an agent **no extra access**. It can only do what [MCP allows](/ai/mcp-capabilities).
+
+## What is in them
+
+| Skill | What it helps the agent do |
+| --- | --- |
+| `reachloom-workspace` | Read your site, ask you a few questions, and write the product description and notes |
+| `reachloom-campaign` | Pick one ask, write the brief, start the search, and check the first drafts |
+| `reachloom-replies` | Read replies, save draft answers, and record opt-outs |
+
+The agent asks you before it guesses, never invents customers or numbers, and stops at drafts. You review them in the Inbox and switch the campaign on yourself.
+
+## Install
+
+<Tabs syncKey="agent">
+<TabItem label="Claude Code">
+
+```txt
+/plugin marketplace add reachloom/agent-skills
+/plugin install reachloom@reachloom
+```
+
+The plugin also adds the Reachloom MCP server. Run `/mcp`, choose **reachloom** and sign in. If you already added the server yourself, remove it first or you will see two.
+
+</TabItem>
+<TabItem label="Codex, Cursor and others">
+
+```sh
+npx skills add reachloom/agent-skills
+```
+
+This works with Codex, Cursor, Gemini CLI, GitHub Copilot and other agents that read `SKILL.md` files. Use `-a codex` or `-a cursor` to choose the agent, and `--skill reachloom-campaign` to install only one skill. [Connect the MCP server](/ai/clients) too.
+
+</TabItem>
+<TabItem label="Claude app">
+
+Download the `.zip` files from the [releases page](https://github.com/reachloom/agent-skills/releases). In **Settings**, find **Skills** and upload them. Connect Reachloom as a [custom connector](/ai/clients) too.
+
+</TabItem>
+<TabItem label="Any agent">
+
+Copy [`templates/AGENTS.md`](https://github.com/reachloom/agent-skills/blob/main/templates/AGENTS.md) into your project. It points the agent at the skill files. Cursor users can copy `cursor-rule.mdc` from the same folder.
+
+</TabItem>
+</Tabs>
+
+## No install: the setup prompt
+
+The Reachloom MCP server has a prompt called `set_up_outreach`. It is a short version of the skills. Many agents list it as a command. In Claude Code, MCP prompts appear as slash commands that start with `/mcp__`.
+
+## Try it
+
+> Set up my Reachloom workspace. My site is https://example.com.
+
+The agent reads your site, asks up to five short questions, and saves the product description and notes. Then:
+
+> Make a campaign that gets us into "awesome" lists for static site tools.
+
+It writes the brief, shows it to you, and creates a paused campaign that waits for review of every email. See [example workflows](/ai/workflows) for more.
+
+<Aside type="note" title="When the agent says it cannot change something">
+The product description and a campaign's brief cannot be changed while a campaign is on and sends without review. Pause the campaign, or switch on **Review before sending** in the app, then ask again.
+</Aside>
+
+## Before you can send
+
+The agent can prepare everything, but nothing goes out until you connect a mailbox and approve the emails. See [Mailbox](/publishing/mailbox). If you send through your own email infrastructure, the [Terraform examples](https://github.com/reachloom/terraform-examples) set up Amazon SES and Cloudflare Email Routing for Reachloom.
+
+## Found a problem?
+
+If an agent does something wrong with a skill, [open an issue](https://github.com/reachloom/agent-skills/issues). Do not include keys, workspace data or email addresses.

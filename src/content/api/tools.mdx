@@ -13,14 +13,17 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 
 | Tool | Inputs | Result | Read-only |
 | --- | --- | --- | --- |
-| `get_status` | None | Product profile, mailbox status, campaign counts, email states | Yes |
+| `get_status` | None | Product profile (`name`, `website`, `about`, `notes`), mailbox status, campaign counts, email states | Yes |
+| `update_workspace` | optional `about`, `notes` | `{ about, notes }` as saved. Refused while a campaign is on and sends without review | No |
 | `list_campaigns` | None | Campaign IDs, brief, on/off state, review setting, and `canBeChangedHere` | Yes |
 | `list_content` | None | `{ "pages": [...], "sources": [...] }`: the newest 100 pages found from your feeds and sitemaps, each with `id`, `url`, `title`, `type`, `availability`; and the watched sources with `id`, `url`, `kind`, `status` | Yes |
 | `list_ideas` | None | `{ "ideas": [...] }`: the newest 100 campaign ideas with `id`, `title`, `kind`, `rationale`, `status`, `campaignId` | Yes |
-| `create_campaign` | `name`, `kind`, `ask`; optional `contentAssetId` | `{ id, name, ask, on, searchTaskId }`. The campaign is paused and requires review | No |
+| `create_campaign` | `name`, `kind`, `ask`; optional `target`, `angle`, `exclusions`, `contentAssetId` | `{ id, name, ask, on, searchTaskId }`. The campaign is paused and requires review | No |
 | `update_brief` | `campaignId`; optional `ask`, `target`, `angle`, `exclusions` | Updated brief fields | No |
 
-`kind` is `docs`, `list`, `call`, or `custom`. A campaign name is 1–60 characters and its ask is at most 300 characters. Brief parts are at most 500 characters each. Give the full replacement text of every part you update.
+**`update_workspace`.** `about` and `notes` are at most 1,500 characters each. Give the full new text of each part you change; an empty string clears it, and at least one part is needed. The name, website, booking link, sender name and signature cannot be changed from here: they decide which links a draft may contain and what goes under every email.
+
+`kind` is `docs`, `list`, `call`, or `custom`. A campaign name is 1–60 characters and its ask is at most 300 characters. Brief parts are at most 500 characters each. Give the full replacement text of every part you update. `create_campaign` takes the same `target`, `angle` and `exclusions`: pass them there, because the first search starts at once and follows them.
 
 **`create_campaign` and a page.** `contentAssetId` is a page `id` from `list_content`, at most 100 characters. With it the campaign promotes that one page instead of the whole site, and only a link to that page counts as a win. An unknown id, or one from another workspace, returns `No such page. Use list_content.`
 
@@ -103,13 +106,14 @@ Deleting cannot be undone. Each of these tools is limited to a shared 100 calls 
 
 ## Restrictions and limits
 
-`update_brief`, `add_pages`, `find_leads`, and `write_emails` refuse a campaign that is on and sends without review. Pause it or enable **Review before sending** in the app first.
+`update_brief`, `add_pages`, `find_leads`, and `write_emails` refuse a campaign that is on and sends without review. `update_workspace` refuses while any campaign is. Pause it or enable **Review before sending** in the app first.
 
 Several tools have an hourly limit for each person and workspace. The window is a fixed clock hour, so the count starts again at the top of the hour.
 
 | Action | Hourly limit |
 | --- | --- |
 | Create campaign | 20 |
+| Update product profile | 20 |
 | Add pages | 20 |
 | Find leads | 10 |
 | Write emails | 10 |
@@ -122,4 +126,12 @@ Separately, the endpoint allows 120 requests per minute for each person and work
 
 ## What MCP cannot do
 
-There are no tools for sending, approval, deleting conversations or sent emails, switching campaigns on, lifting a do-not-contact entry, or managing settings. MCP also cannot create ideas, edit content sources, or switch a campaign on. Ideas and sources are managed in the dashboard under [Content](/tools/content).
+There are no tools for sending, approval, deleting conversations or sent emails, switching campaigns on, lifting a do-not-contact entry, or managing settings other than the product description and notes. MCP also cannot create ideas, edit content sources, or switch a campaign on. Ideas and sources are managed in the dashboard under [Content](/tools/content).
+
+## Prompts
+
+The server also offers one MCP prompt. Many clients show prompts as commands.
+
+| Prompt | Inputs | What it does |
+| --- | --- | --- |
+| `set_up_outreach` | optional `website` | Gives the agent a short guide for filling in the product profile and a campaign brief, then preparing drafts for you to review. The [Reachloom skills](/ai/skills) are the long version |

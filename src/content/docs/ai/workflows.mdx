@@ -7,6 +7,12 @@ sidebar:
 
 Connect your agent through [MCP](/ai/mcp) first. These workflows prepare work for you to review in the dashboard.
 
+## Set up the product profile
+
+> Set up my Reachloom workspace. My site is https://example.com. Ask me what you need.
+
+The agent reads `get_status`, reads your site, and asks a few short questions. It then calls `update_workspace` with the description (`about`) and the notes, and reads `get_status` again to check the saved text. With the [Reachloom skills](/ai/skills) installed it follows a fixed set of steps. The name, website, booking link and sender stay in the app. If a campaign is on and sends without review, the agent is refused: pause it first.
+
 ## Prepare a campaign
 
 > Create a paused campaign called Resource lists. Ask maintained lists of monitoring tools to add our product. Find 20 pages and prepare five emails. Leave everything as drafts.
@@ -31,7 +37,7 @@ Follow the returned `searchTaskId` with `get_task`, if present.
 </Step>
 <Step title="Refine the brief">
 
-Use `update_brief` to refine the target, angle, and exclusions.
+Use `update_brief` to refine the target, angle, and exclusions. (Better still, pass them to `create_campaign` in the first place, so the first search follows them.)
 
 </Step>
 <Step title="Write the emails">

@@ -20,6 +20,7 @@
     "/ai/mcp-api-key",
     "/ai/mcp-capabilities",
     "/ai/mcp-oauth",
+    "/ai/skills",
     "/ai/troubleshooting",
     "/ai/workflows",
     "/api/authentication",
