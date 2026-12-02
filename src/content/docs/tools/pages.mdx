@@ -30,15 +30,13 @@ Row menus and selection actions let you skip, close or delete pages. Skipping ke
 
 ## Why a page is Waiting to write
 
-A page with an address and no email yet shows **Waiting to write**. Hover the status, or open the page, to see why nothing was written. The reason is one of these:
+A page with an address and no email yet shows **Waiting to write**. Hover the status, or open the page, to see why nothing was written. Limits on *sending* never stop writing: the mailbox's daily limit, its warm-up, your sending hours and the gap between emails only decide when an email leaves. The email is written, waits in the Inbox where you can read and edit it, and says there why it has not gone yet. Writing waits only for one of these:
 
-- The campaign is paused, or sending is paused for the workspace.
-- No mailbox can send for the campaign.
+- The campaign is paused.
 - Your plan or its people limit does not allow more right now.
-- The campaign's daily limit is reached. It counts emails sent in the last 24 hours and emails still waiting in the Inbox. The reason says when room opens again.
-- A new mailbox is still warming up and today's allowance is used.
-- It is outside your sending hours.
-- Nothing holds it back: emails are written at the next check, which runs every 15 minutes. Switching a campaign on or raising its daily limit starts writing at once.
+- Enough emails are already written. A campaign writes ahead by about a day: as many emails as its daily limit are kept waiting to go out. More are written as they leave.
+- The last check could not write an email (for example, the page could not be opened). The reason is shown, and the next check tries again.
+- Nothing holds it back: emails are written at the next check, which runs every 15 minutes, at any hour. Switching a campaign on or raising its daily limit starts writing at once.
 
 ## Write an email on a page
 
