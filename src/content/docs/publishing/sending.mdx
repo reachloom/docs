@@ -9,7 +9,7 @@ Use a campaign's **Emails** menu to write first emails. Reachloom reads each eli
 
 ## Review drafts
 
-Open **Inbox → Drafts** and choose an email. Check the recipient, subject, and message. **To** is a person chip that opens [People](/tools/people). **From** is the sending mailbox; with several mailboxes you can [choose it](/publishing/mailbox#several-mailboxes). The page chip opens that page inside its campaign, and the campaign chip opens the campaign. Click the subject or the message to edit it.
+Open **Inbox → Drafts** and choose an email. Check the recipient, subject, and message. **To** is a person chip that opens [People](/tools/people). **From** is the sending mailbox; with several mailboxes you can [choose it](/publishing/mailbox#several-mailboxes). The page chip opens that page inside its campaign, and the campaign chip opens the campaign. Click the subject or the message to edit it. While you edit the message, **Improve with AI** fixes the grammar and shortens it where it can, and **Undo** brings your text back.
 
 - **Approve** is the green button. It queues the email with a cancel delay, normally five minutes.
 - **Send now** sends directly after the contact, mailbox, billing, and daily limit checks. It asks you to confirm. On a draft it is in the ⋮ menu. On a queued email it is the main button.
@@ -26,7 +26,7 @@ A mailbox that receives by [webhook](/publishing/incoming-webhooks) sends nothin
 
 ## Set the sending window
 
-Open **Settings → Sending** to choose the workspace's time zone, working days, and start and end hours. These settings control automatic sends and scheduled campaign work.
+Open **Settings → Sending** to choose the workspace's time zone, working days, and start and end hours. These settings control automatic sends. Finding pages and writing emails run at any hour.
 
 **Days off.** Add holidays or other dates. Nothing is sent by itself on them.
 
@@ -105,7 +105,7 @@ Each day the number goes up by one step when the mailbox was really used (at lea
 
 Each mailbox has its own warm-up. In **Settings → Mailbox**, open a mailbox's **Edit** page to see its day, today's number and a chart of what it can send over the coming days, and to change how established it is. Press **Save** to store the change. Choosing Established ends the warm-up and asks you to confirm. Connecting the same address again keeps its progress; a different address starts again.
 
-While the number is used up, a first email waits and the campaign's [Activity](/tools/activity) says so once a day. The drafts a campaign writes are limited to what can actually be sent.
+While the number is used up, a first email waits and the campaign's [Activity](/tools/activity) says so once a day. Warm-up does not stop writing: a campaign still writes about a day ahead, and those emails wait in the Inbox, where each says why it has not gone yet. See [Waiting to write](/tools/pages#why-a-page-is-waiting-to-write).
 
 ## Email that may or may not have been sent
 
