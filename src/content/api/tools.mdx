@@ -17,7 +17,17 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 | `update_workspace` | optional `about`, `notes` | `{ about, notes }` as saved. Refused while a campaign is on and sends without review | No |
 | `list_campaigns` | None | Campaign IDs, brief, on/off state, review setting, and `canBeChangedHere` | Yes |
 | `list_content` | None | `{ "pages": [...], "sources": [...] }`: the newest 100 pages found from your feeds and sitemaps, each with `id`, `url`, `title`, `type`, `availability`; and the watched sources with `id`, `url`, `kind`, `status` | Yes |
-| `list_ideas` | None | `{ "ideas": [...] }`: the newest 100 campaign ideas with `id`, `title`, `kind`, `rationale`, `status`, `campaignId` | Yes |
+| `add_content_source` | `url`; optional `kind`: `sitemap` (default) or `feed` | `{ id, url, kind, status }`. Watches a sitemap or feed of your own site. It is read at the next check, and nothing starts by itself | No |
+| `add_content_page` | `url` | `{ id, url, title }`. Adds one page of your own site | No |
+| `find_content_sources` | None | `{ "found": [...] }`: sitemaps and feeds seen on your site. Nothing is added | Yes |
+| `check_content_source` | `sourceId` | `{ added, ok }`. Reads the source now; a paused one is not read | No |
+| `update_content_source` | `sourceId`, `status`: `active` or `paused` | `{ id, url, status }` | No |
+| `list_ideas` | None | `{ "ideas": [...] }`: the newest 100 campaign ideas with `id`, `title`, `kind`, `rationale`, `audience`, `searchQueries`, `qualification`, `angle`, `status`, `campaignId` | Yes |
+| `create_idea` | `text` (up to 400 characters); optional `contentAssetId` | `{ id, title, kind }`. The AI fills in the rest | No |
+| `suggest_ideas` | optional `contentAssetId` | `{ taskId, alreadyRunning }`; poll with `get_task` | No |
+| `update_idea` | `ideaId`; optional `title`, `kind`, `audience`, `searchQueries`, `qualification`, `angle`, `rationale` | `{ id, title, kind }`. Only an idea that is not a campaign yet | No |
+| `improve_idea` | `ideaId`; optional `instruction` | `{ idea, previous, note }` | No |
+| `create_campaign_from_idea` | `ideaId` | `{ id, name, on }`. The campaign is paused and requires review | No |
 | `create_campaign` | `name`, `kind`, `ask`; optional `target`, `angle`, `exclusions`, `contentAssetId` | `{ id, name, ask, on, searchTaskId }`. The campaign is paused and requires review | No |
 | `update_brief` | `campaignId`; optional `ask`, `target`, `angle`, `exclusions` | Updated brief fields | No |
 
@@ -28,6 +38,15 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 **`create_campaign` and a page.** `contentAssetId` is a page `id` from `list_content`, at most 100 characters. With it the campaign promotes that one page instead of the whole site, and only a link to that page counts as a win. An unknown id, or one from another workspace, returns `No such page. Use list_content.`
 
 `on` is always `false`. `searchTaskId` is the first search to follow with `get_task`. It is `null` when AI is not set up, the ask is empty, no pages are left in the workspace's plan, or a search for the campaign is already running.
+
+## Results, activity and search
+
+| Tool | Inputs | Result | Read-only |
+| --- | --- | --- | --- |
+| `get_results` | optional `campaignId`, `days` (1–90, default 30) | Totals and days with sends, replies and links won. Without a campaign, also delivery totals | Yes |
+| `get_search_report` | optional `days` | The Search Console report, when it is connected | Yes |
+| `get_campaign_activity` | `campaignId` | `waitingToWrite`, `why` and the latest 50 events | Yes |
+| `search_workspace` | `query` (at least 2 characters) | Matches by kind, each with `id`, `title`, `detail` | Yes |
 
 ## Pages and searches
 
@@ -112,8 +131,17 @@ Several tools have an hourly limit for each person and workspace. The window is 
 
 | Action | Hourly limit |
 | --- | --- |
-| Create campaign | 20 |
+| Create campaign (also from an idea) | 20 |
 | Update product profile | 20 |
+| Add, pause or resume a sitemap or feed (together) | 20 |
+| Find sitemaps and feeds | 20 |
+| Check a source now | 20 |
+| Add a content page | 30 |
+| Create idea | 20 |
+| Suggest ideas | 6 |
+| Improve idea | 20 |
+| Update idea | 100 |
+| Search report | 60 |
 | Add pages | 20 |
 | Find leads | 10 |
 | Write emails | 10 |
@@ -126,7 +154,7 @@ Separately, the endpoint allows 120 requests per minute for each person and work
 
 ## What MCP cannot do
 
-There are no tools for sending, approval, deleting conversations or sent emails, switching campaigns on, lifting a do-not-contact entry, or managing settings other than the product description and notes. MCP also cannot create ideas, edit content sources, or switch a campaign on. Ideas and sources are managed in the dashboard under [Content](/tools/content).
+There are no tools for sending, approval, deleting conversations or sent emails, switching campaigns on, lifting a do-not-contact entry, or managing settings other than the product description and notes. It also cannot change the address or kind of a content source: delete it and add the new one.
 
 ## Prompts
 
