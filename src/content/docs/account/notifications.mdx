@@ -1,6 +1,6 @@
 ---
 title: "Notifications"
-description: "Get updates in Slack, Discord, a webhook, or your email."
+description: "Get updates in your chat app, on your phone, in a webhook, or by email."
 sidebar:
   order: 44
 ---
@@ -9,9 +9,32 @@ Open **Settings → Notifications** to add a destination. A workspace can have u
 
 ## Add a channel
 
-Choose **Slack**, **Discord**, **Webhook**, or **Email**, enter the details requested, and send a test. Use a webhook address for the Slack or Discord channel you want to receive messages in. Email notifications go to the member's own address.
+Choose **Slack**, **Discord**, **Telegram**, **Google Chat**, **Mattermost or Rocket.Chat**, **ntfy**, **Webhook**, or **Email**, enter the details requested, and send a test. Use a webhook address for the Slack or Discord channel you want to receive messages in. Email notifications go to the member's own address.
 
 A new workspace already has an **Email** channel to your account address, added when you finish setup. Delete it if you do not want these emails. A yes sends one email, **They agreed**, not a second one for the reply.
+
+## Telegram
+
+You use your own bot. Reachloom only sends with it and never reads your Telegram messages.
+
+1. In Telegram, open **@BotFather**, send `/newbot` and follow the questions. Copy the token it gives you.
+2. Open your new bot and press **Start**. For a group, add the bot to the group and send `/start` there.
+3. In your browser, open `https://api.telegram.org/bot<TOKEN>/getUpdates` with your token in place of `<TOKEN>`. Find `"chat":{"id":` and copy the number. A group's number starts with `-`. If the list is empty, send the bot another message and reload.
+4. In Reachloom, add a **Telegram** channel with the token and the chat ID, then press **Test**.
+
+For a public channel, make the bot an administrator and use the channel's `@name` as the chat ID. Keep the token private: anyone who has it can use your bot. To change the token or chat, delete the channel and add it again.
+
+## Google Chat
+
+In the space, open **Apps & integrations → Webhooks**, add a webhook and paste its address. Google offers webhooks to Google Workspace accounts, and an administrator can switch them off.
+
+## Mattermost or Rocket.Chat
+
+Add an incoming webhook and paste its address. In Mattermost it is under **Integrations → Incoming Webhooks**. In Rocket.Chat an administrator adds it under **Integrations**. Your server must be reachable from the internet over `https`; private network addresses are refused.
+
+## ntfy
+
+Subscribe to a topic in the ntfy app, then add its address, such as `https://ntfy.sh/your-long-random-topic`. On the public ntfy.sh server anyone who knows the topic name can read it, so use a long random name. A new ntfy channel has reply text off, and then the message carries no contact, subject or reply text. Topics that need a password or token are not supported.
 
 ## A channel's page
 
