@@ -65,6 +65,8 @@
     "/tools/find-leads",
     "/tools/pages",
     "/tools/people",
+    "/tools/search",
+    "/tools/social",
     "/troubleshooting"
   ],
   "opaqueNamespaces": []
