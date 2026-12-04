@@ -143,6 +143,8 @@ Answer quickly with a `2xx` status and do slow work afterwards. A slow answer co
 
 ## Message shapes
 
+Every `url` is on your workspace's own address. The examples use `counterapi.reachloom.app`. If you change the address, links sent before stop working, so match records on the ids, not on `url`.
+
 ### Events about a conversation
 
 Five events keep the shape they have always had: `reply`, `agreed`, `needs_you`, `won`, and `problem`. Each campaign chooses which of them it sends. See [Notifications](/account/notifications#choose-events) for when each happens.
@@ -155,7 +157,7 @@ Five events keep the shape they have always had: `reply`, `agreed`, `needs_you`,
   "contact": "alex@example.com",
   "subject": "Adding Counter API to your uptime tools list",
   "text": "https://example.com/uptime-tools as \"Counter API\", followed",
-  "url": "https://my.reachloom.app/w/WORKSPACE_ID/inbox?open=t%3ATHREAD_ID",
+  "url": "https://counterapi.reachloom.app/inbox?open=t%3ATHREAD_ID",
   "at": "2026-11-28T09:14:03.000Z"
 }
 ```
@@ -187,7 +189,7 @@ Updates are about the workspace, not about one conversation. They use an envelop
   "created": "2026-11-28T08:00:00.000Z",
   "workspaceId": "WORKSPACE_ID",
   "title": "New page found",
-  "url": "https://my.reachloom.app/w/WORKSPACE_ID/content",
+  "url": "https://counterapi.reachloom.app/content",
   "data": {
     "assetId": "ASSET_ID",
     "url": "https://example.com/blog/post",
@@ -243,7 +245,7 @@ They use the update envelope. `data` always has `contactId`, `contactEmail`, `co
   "created": "2026-11-29T09:14:03.000Z",
   "workspaceId": "WORKSPACE_ID",
   "title": "They agreed",
-  "url": "https://my.reachloom.app/w/WORKSPACE_ID/inbox?open=t%3ATHREAD_ID",
+  "url": "https://counterapi.reachloom.app/inbox?open=t%3ATHREAD_ID",
   "data": {
     "contactId": "CONTACT_ID",
     "contactEmail": "alex@example.com",
