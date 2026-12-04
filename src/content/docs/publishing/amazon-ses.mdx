@@ -15,9 +15,14 @@ AWS does not allow unsolicited mass email. Read the [AWS Acceptable Use Policy](
 
 ## Set it up with Terraform
 
-If your domain receives mail with [Cloudflare Email Routing](/publishing/cloudflare-email-routing), use the [Amazon SES Terraform example](https://github.com/reachloom/terraform-examples/tree/main/aws-ses). It creates the delivery notifications from step 3 and receives replies with an Email Worker, so you can skip step 2. Your MX records do not change, and you do not need S3.
+There are two examples. Pick the one that matches how your domain receives mail:
 
-You still do step 1 yourself: verify your domain, create the SMTP credentials and connect the mailbox. The example does not set up SES email receiving.
+| Example | Use it when | What it creates |
+| --- | --- | --- |
+| [aws-ses](https://github.com/reachloom/terraform-examples/tree/main/aws-ses) | Everything stays in AWS, and SES receives the replies | Steps 2 and 3 below |
+| [aws-ses-cloudflare](https://github.com/reachloom/terraform-examples/tree/main/aws-ses-cloudflare) | Your domain already receives mail with [Cloudflare Email Routing](/publishing/cloudflare-email-routing). Your MX records do not change, and you do not need S3 | Step 3 below, and an Email Worker for replies instead of step 2 |
+
+You still do step 1 yourself: verify your domain, create the SMTP credentials and connect the mailbox. Read the example's README before you apply it.
 
 ## Before you start
 
