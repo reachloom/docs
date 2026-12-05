@@ -22,10 +22,10 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 | `find_content_sources` | None | `{ "found": [...] }`: sitemaps and feeds seen on your site. Nothing is added | Yes |
 | `check_content_source` | `sourceId` | `{ added, ok }`. Reads the source now; a paused one is not read | No |
 | `update_content_source` | `sourceId`, `status`: `active` or `paused` | `{ id, url, status }` | No |
-| `list_ideas` | None | `{ "ideas": [...] }`: the newest 100 campaign ideas with `id`, `title`, `kind`, `rationale`, `audience`, `searchQueries`, `qualification`, `angle`, `status`, `campaignId` | Yes |
+| `list_ideas` | None | `{ "ideas": [...] }`: the newest 100 campaign ideas with `id`, `title`, `kind`, `rationale`, `audience`, `searchQueries`, `qualification`, `ask`, `angle`, `exclusions`, `pagesFound`, `status`, `campaignId` | Yes |
 | `create_idea` | `text` (up to 400 characters); optional `contentAssetId` | `{ id, title, kind }`. The AI fills in the rest | No |
 | `suggest_ideas` | optional `contentAssetId` | `{ taskId, alreadyRunning }`; poll with `get_task` | No |
-| `update_idea` | `ideaId`; optional `title`, `kind`, `audience`, `searchQueries`, `qualification`, `angle`, `rationale` | `{ id, title, kind }`. Only an idea that is not a campaign yet | No |
+| `update_idea` | `ideaId`; optional `title`, `kind`, `audience`, `searchQueries`, `qualification`, `ask`, `angle`, `exclusions`, `rationale` | `{ id, title, kind }`. Only an idea that is not a campaign yet | No |
 | `improve_idea` | `ideaId`; optional `instruction` | `{ idea, previous, note }` | No |
 | `create_campaign_from_idea` | `ideaId` | `{ id, name, on }`. The campaign is paused and requires review | No |
 | `create_campaign` | `name`, `kind`, `ask`; optional `target`, `angle`, `exclusions`, `contentAssetId` | `{ id, name, ask, on, searchTaskId }`. The campaign is paused and requires review | No |
@@ -117,7 +117,7 @@ They answer `{ "items": [...], "nextCursor": "..." }`, 100 records at a time, th
 | `delete_draft` | `emailId` | Deletes an unsent campaign draft. Refuses sent or queued emails and drafts you wrote |
 | `delete_campaign` | `campaignId` | Deletes a paused campaign that never sent anything and has no posted social comment |
 | `delete_contact` | `contactId` (from `list_contacts`) | Deletes a person. Refuses anyone with conversations or on do not contact |
-| `delete_idea` | `ideaId` (from `list_ideas`) | Deletes any idea. A campaign made from it stays |
+| `delete_idea` | `ideaId` (from `list_ideas`) | Deletes any idea, which is not suggested again. A campaign made from it stays |
 | `delete_content_page` | `contentAssetId` (from `list_content`) | Deletes a page of your site from Content |
 | `delete_content_source` | `sourceId` (from `list_content`) | Stops watching a feed or sitemap. Found pages stay |
 

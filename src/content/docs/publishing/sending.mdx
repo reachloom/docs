@@ -83,9 +83,15 @@ Before an address is saved or an email is sent, Reachloom checks that it is writ
 
 ## Automatic pause
 
-Many bounces damage a mailbox. Two spam complaints within 7 days also pause sending, for mailboxes that report them. If 8% or more of the emails sent in the last 7 days bounced (with at least 10 sent), or 5 emails bounced within a day, Reachloom switches off every campaign that sends from the workspace's mailbox. Each campaign's [Activity](/tools/activity) says why, and you get an alert if you have set up [notifications](/account/notifications).
+Many bounces damage a mailbox. When 2% or more of the emails a mailbox sent in the last 24 hours bounced, it sends nothing for 12 hours, then starts again by itself. With fewer than 50 emails a day, one bounce is enough.
 
-Bounced addresses are already on your do-not-contact list. When you switch a campaign on again, Reachloom asks you to confirm and counts only new bounces. The workspace chat and MCP cannot switch a paused mailbox back on. Gmail, Outlook and SMTP do not report spam complaints, so bounces are the signal the pause uses. A mailbox with [delivery notifications](/publishing/incoming-webhooks#delivery-notifications) also records complaints and adds that person to your do-not-contact list.
+Change both numbers under **Bounces** in the mailbox's settings: the percentage from 1 to 50, and the pause from 1 to 168 hours. Bounces from before the last pause ended are not counted again. To send before the time is over, choose **Send again now**.
+
+While a mailbox is paused, its conversations wait for it. New conversations can start from another mailbox of the campaign.
+
+Spam complaints are treated more strictly. Two within 7 days switch off every campaign in the workspace, for mailboxes that report them. Each campaign's [Activity](/tools/activity) says why, and you get an alert if you have set up [notifications](/account/notifications). When you switch a campaign on again, Reachloom asks you to confirm and counts only new complaints. The workspace chat and MCP cannot do this. Gmail, Outlook and SMTP do not report spam complaints. A mailbox with [delivery notifications](/publishing/incoming-webhooks#delivery-notifications) records them and adds that person to your do-not-contact list.
+
+Bounced addresses are already on your do-not-contact list.
 
 ## Warm-up
 
@@ -101,7 +107,7 @@ When you connect a mailbox, say how established it is:
 
 Only **first emails and follow-ups** are held. Answers to people who wrote to you are never held back and do not count toward the number. Your own daily limits still apply on top.
 
-Each day the number goes up by one step when the mailbox was really used (at least half of the day's number was sent) and bounces were low. It holds when the mailbox was barely used, so a quiet mailbox does not warm up by waiting. It holds when more than 3% bounced, and goes back three days at 8% or at three bounces. If emails bounce enough, sending still [pauses by itself](#automatic-pause).
+Each day the number goes up by one step when the mailbox was really used (at least half of the day's number was sent) and bounces were low. It holds when the mailbox was barely used, so a quiet mailbox does not warm up by waiting. It holds when more than 3% bounced, and goes back three days at 8% or at three bounces. If emails bounce, the mailbox still [pauses for a while](#automatic-pause).
 
 Each mailbox has its own warm-up. In **Settings → Mailbox**, open a mailbox's **Edit** page to see its day, today's number and a chart of what it can send over the coming days, and to change how established it is. Press **Save** to store the change. Choosing Established ends the warm-up and asks you to confirm. Connecting the same address again keeps its progress; a different address starts again.
 
