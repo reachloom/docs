@@ -46,7 +46,7 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 | `get_results` | optional `campaignId`, `days` (1–90, default 30) | Totals and days with sends, replies and links won. Without a campaign, also delivery totals | Yes |
 | `get_search_report` | optional `days` | The Search Console report, when it is connected | Yes |
 | `get_campaign_activity` | `campaignId` | `waitingToWrite`, `why` and the latest 50 events | Yes |
-| `search_workspace` | `query` (at least 2 characters) | Matches by kind (also Reddit posts and content sources), each with `id`, `title`, `detail` | Yes |
+| `search_workspace` | `query` (at least 2 characters) | Matches by kind (also social posts and content sources), each with `id`, `title`, `detail` | Yes |
 
 ## Pages and searches
 
@@ -115,7 +115,7 @@ They answer `{ "items": [...], "nextCursor": "..." }`, 100 records at a time, th
 | --- | --- | --- |
 | `delete_pages` | `campaignId`, `pageIds` (1–100, from `list_pages`) | Deletes pages and their unsent drafts. Returns `{ deleted, kept, notFound }`; each kept page says `why` |
 | `delete_draft` | `emailId` | Deletes an unsent campaign draft. Refuses sent or queued emails and drafts you wrote |
-| `delete_campaign` | `campaignId` | Deletes a paused campaign that never sent anything and has no posted Reddit comment |
+| `delete_campaign` | `campaignId` | Deletes a paused campaign that never sent anything and has no posted social comment |
 | `delete_contact` | `contactId` (from `list_contacts`) | Deletes a person. Refuses anyone with conversations or on do not contact |
 | `delete_idea` | `ideaId` (from `list_ideas`) | Deletes any idea. A campaign made from it stays |
 | `delete_content_page` | `contentAssetId` (from `list_content`) | Deletes a page of your site from Content |
