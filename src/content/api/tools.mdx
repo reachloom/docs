@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-All tools act inside the workspace attached to the current key or OAuth connection. Tools read, export, prepare work, make sending more careful and delete ideas, content and work that never sent anything. They cannot send or approve email.
+All tools act inside the workspace attached to the current key or OAuth connection. Tools read, export, prepare work, make sending more careful and delete ideas, content and work that never sent anything. They cannot send email. They can approve first emails, which are then sent by the normal sending rules.
 
 Every tool is marked with `openWorldHint: false`. Only the [delete tools](#deleting) have `destructiveHint: true`. The **Read-only** column shows the tools that also set `readOnlyHint: true`: they change nothing.
 
@@ -67,6 +67,7 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 | `write_emails` | `campaignId`; optional `count` | Drafting summary; count is 1–10, default 5 | No |
 | `list_emails` | Optional `since` | Up to 40 recently updated emails, with IDs, kinds, states, bodies, and errors. With `since`, up to 200 changed since then | Yes |
 | `edit_draft` | `emailId`; optional `subject`, `body` | Saves a draft; queued emails are taken back first | No |
+| `approve_emails` | `emailIds` (up to 25) | Approves first emails (pitch drafts). They are queued and sent by the sending rules: sending hours, daily limits and do-not-contact still apply. Replies and follow-ups are approved in the app | No |
 | `take_back_email` | `emailId` | Returns a queued email to a draft | No |
 
 `edit_draft` needs at least one field. Only a draft or a queued email can be edited. The schema allows a subject of up to 300 characters and a body of up to 6,000, but a first email (a pitch) must also pass the draft check: a subject on one line of at most 150 characters, and a body of 40 to 4,000 characters. Drafting is also limited by daily capacity and workspace access.
