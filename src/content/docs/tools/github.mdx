@@ -1,0 +1,60 @@
+---
+title: "GitHub: pull requests to lists"
+description: "Connect GitHub and Reachloom drafts the pull request that adds your product to an awesome list. You read it, open it from your own account and follow the comments in your Inbox."
+sidebar:
+  order: 14.7
+---
+
+Many "awesome" lists on GitHub take new entries only by pull request. Reachloom reads a list, checks that your product fits, and drafts the pull request. **You read it, then you open it** from your own GitHub account. Reachloom is not affiliated with or endorsed by GitHub.
+
+## Connect GitHub
+
+Open **Settings → Integrations → GitHub** and press **Connect GitHub**. GitHub asks you to allow access to your **public repositories**. It has to: the change is made on your own copy (a fork) of the list, and GitHub only lets an app write there with that access. Reachloom does not touch your private repositories.
+
+To disconnect, press **Disconnect** on the same card. The access is removed from GitHub too. If GitHub stops accepting the connection, the card says **Connect again**.
+
+## Add a list to a campaign
+
+Use a campaign that asks to be added to a list. Add the GitHub address of the list as a page, for example `https://github.com/example/awesome-tools`. Paste it in **Add pages**.
+
+A GitHub repository needs no email, so its status is **Pull request**, not **Needs email**. Open the page and press **Pull request**, then **Draft pull request**.
+
+## The draft
+
+Reachloom reads the list's README, its contributing rules and its pull request template. Then it:
+
+1. Checks that your product fits. If it does not, you get the reason and no draft.
+2. Picks the section that fits best.
+3. Writes one line in the same style as the other entries, with your site as the link. A site the list already links to is never added twice.
+4. Writes the pull request title and text.
+
+The draft shows the section, the line it goes after, your new line, the title and the text. Click any of them to edit. Nothing is sent to GitHub yet. The draft also shows in the **Drafts** tab of your [Inbox](/publishing/conversations).
+
+## Open it
+
+Press **Open pull request**. Reachloom reads the list again, forks it into your account, adds the line on a new branch and opens the request. If the list changed and the line no longer fits, nothing is opened and you are told why.
+
+Opening a pull request needs a subscription, and you can open up to 10 a day. You cannot open one on a list in your own account. Reachloom never opens a pull request by itself, even when a campaign sends emails by itself.
+
+## After it is open
+
+The request moves to **Sent** in your Inbox with the status **PR open**. Reachloom looks at it on a schedule that thins out:
+
+| Age of the request | How often |
+| --- | --- |
+| First day | Every hour |
+| Day 1 to 7 | Every 6 hours |
+| Day 7 to 30 | Every day |
+| Day 30 to 90 | Every week |
+| After 90 days | Not checked again |
+
+**Check now** in the Inbox, and **Check for updates** in a request's menu, look right away.
+
+- **Comments.** A maintainer's comment shows in the request like an email reply, with the person's avatar and name. Comments from bots and build checks are left out. A comment that needs an answer moves the request to **Needs reply**, with a suggested answer you can edit, improve with AI and send. **Send now** posts it on the pull request, from your account. **No reply needed** closes it.
+- **Auto reply.** If the campaign answers by itself, Reachloom answers a direct question or a comment that mentions you. A request for a change, or an answer it is unsure about, is never sent: you decide.
+- **Merged.** The request moves to **Won**, you get a notification, and it counts in your [results](/publishing/results). If the maintainer later reverts it, it stays a win.
+- **Closed without a merge.** The request moves to **Archive**.
+
+## Your agent
+
+With [MCP](/ai), the `list_pull_requests` tool shows your drafts and opened requests. It cannot open one: you do that in the app.
