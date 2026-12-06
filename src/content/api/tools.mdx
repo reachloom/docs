@@ -53,7 +53,8 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 | Tool | Inputs | Result | Read-only |
 | --- | --- | --- | --- |
 | `list_pages` | `campaignId` | Up to 200 pages with `id`, `url`, `title`, `contactName`, `email`, `status`, `fitScore`, `whyFit`, `authorityScore`, `authorityStatus` | Yes |
-| `add_pages` | `campaignId`, `urls` | Add up to 50 web addresses, each at most 500 characters. Returns a summary: `added`, `duplicates`, `invalid`, and `invalidExamples`. No contact email input | No |
+| `add_pages` | `campaignId`, `urls` | Add up to 50 web addresses, each at most 500 characters. Returns a summary: `added`, `duplicates`, `invalid`, and `invalidExamples`. No contact email input: use `update_page_contact` | No |
+| `update_page_contact` | `pageId`, `email`, `contactName` | Set, change or remove the contact email and name of a page that has not been emailed. The address is checked like one typed in the app. Refused for a campaign that is on and sends without review | No |
 | `find_leads` | `campaignId`; optional `count`, `focus` | `taskId`, or an existing running task with `alreadyRunning: true` | No |
 | `get_task` | `taskId` | Status, total, result, and error | Yes |
 
@@ -83,7 +84,6 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 
 - a body of more than 4,000 characters;
 - placeholders that were not filled in;
-- text that says AI or an automated tool wrote it;
 - links to sites other than the workspace's site, its booking link, or the page's own domain.
 
 The tool refuses won or archived conversations. It replaces any other waiting draft or failed answer in the conversation. It refuses when an answer is queued, or when an answer written by the owner is waiting.
@@ -125,7 +125,7 @@ Deleting cannot be undone. Each of these tools is limited to a shared 100 calls 
 
 ## Restrictions and limits
 
-`update_brief`, `add_pages`, `find_leads`, and `write_emails` refuse a campaign that is on and sends without review. `update_workspace` refuses while any campaign is. Pause it or enable **Review before sending** in the app first.
+`update_brief`, `add_pages`, `update_page_contact`, `find_leads`, and `write_emails` refuse a campaign that is on and sends without review. `update_workspace` refuses while any campaign is. Pause it or enable **Review before sending** in the app first.
 
 Several tools have an hourly limit for each person and workspace. The window is a fixed clock hour, so the count starts again at the top of the hour.
 
