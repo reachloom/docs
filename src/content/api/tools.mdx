@@ -68,6 +68,8 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 | `list_emails` | Optional `since` | Up to 40 recently updated emails, with IDs, kinds, states, bodies, and errors. With `since`, up to 200 changed since then | Yes |
 | `edit_draft` | `emailId`; optional `subject`, `body` | Saves a draft; queued emails are taken back first | No |
 | `approve_emails` | `emailIds` (up to 25) | Approves first emails (pitch drafts). They are queued and sent by the sending rules: sending hours, daily limits and do-not-contact still apply. Replies and follow-ups are approved in the app | No |
+| `draft_pull_request` | `pageId` | Reads the GitHub list on a page and writes the pull request as a draft, or says why it does not fit. Nothing is opened | No |
+| `open_pull_request` | `pageId` | Opens a drafted pull request on GitHub from the connected account. Needs a subscription, 10 a day. It cannot be undone from here | No |
 | `take_back_email` | `emailId` | Returns a queued email to a draft | No |
 
 `edit_draft` needs at least one field. Only a draft or a queued email can be edited. The schema allows a subject of up to 300 characters and a body of up to 6,000, but a first email (a pitch) must also pass the draft check: a subject on one line of at most 150 characters, and a body of 40 to 4,000 characters. Drafting is also limited by daily capacity and workspace access.
