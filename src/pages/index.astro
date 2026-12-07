@@ -10,7 +10,7 @@ import { config } from "virtual:nimbus/config";
 const sidebar = await getSidebar("/", { collection: "docs" });
 ---
 
-<DocsLayout title={config.title} description={config.description} sidebar={sidebar} headings={[]} breadcrumbs={[]} prevNext={{}}>
+<DocsLayout title="AI-first outreach for mentions and backlinks" description={config.description} sidebar={sidebar} headings={[]} breadcrumbs={[]} prevNext={{}}>
   <Fragment slot="pagination" />
   <Fragment slot="page-title">
     <div class="py-4 sm:py-8">
@@ -28,9 +28,9 @@ const sidebar = await getSidebar("/", { collection: "docs" });
         Find leads and run outreach
       </h1>
       <p class="mt-3 max-w-xl text-[1.0625rem] text-muted-foreground leading-relaxed [text-wrap:pretty]">
-        Reachloom helps you find pages that fit your product, write to the people
-        behind them, and handle replies. Learn how to set up campaigns, review
-        emails, and track results.
+        Reachloom is AI-first outreach. Its AI finds pages that fit your product,
+        writes to the people behind them, and reads every reply. Learn how to set
+        up campaigns, review emails, and track results.
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <LinkButton href="/getting-started" variant="primary" size="lg" icon>

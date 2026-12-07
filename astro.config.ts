@@ -8,7 +8,7 @@ const nimbusConfig = defineNimbusConfig({
   // robots.txt, sitemap, and the links in /llms.txt.
   site: "https://docs.reachloom.app",
   title: "Reachloom Docs",
-  description: "Learn how to find leads, run email campaigns, handle replies, and track results with Reachloom.",
+  description: "Reachloom is AI-first outreach. Learn how to find leads, run email campaigns, handle replies, and track results.",
   locale: "en",
   github: "https://github.com/reachloom/docs",
   socialImageAlt: "Reachloom documentation preview",
