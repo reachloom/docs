@@ -63,6 +63,15 @@ The request moves to **Sent** in your Inbox with the status **PR open**. Reachlo
 - **Merged.** The request moves to **Won**, you get a notification, and it counts in your [results](/publishing/results). If the maintainer later reverts it, it stays a win.
 - **Closed without a merge.** The request moves to **Archive**.
 
+## Changes to your own site
+
+When a lead agrees to link back, or asks you to mention them or write about them, Reachloom can draft the change in **your own site repository**. Install the Reachloom GitHub App on the repo, then set it up in **Settings → Integrations → GitHub → Site links**: choose the repo and the file that holds your links, and optionally the heading whose list the link goes under. The page checks that the App can reach the repo and that the file exists.
+
+- **A draft, never a surprise.** The change is prepared as a pull request draft. Nothing reaches your repo until you press **Open pull request**. Opening one needs a subscription.
+- **In your Inbox.** The draft shows as a card under the lead's conversation (**Link on your site**), with the title, the file and the exact line. Press **Open pull request** there, or open the request from its own row. The card and the request link to each other.
+- **Under the conversation.** In the Inbox table a conversation's pull requests sit under it on a tree line, with a count to fold them. The fold is remembered. A request that waits for you (to review, or a comment to answer) also keeps its row in Drafts or Needs reply.
+- **After the merge.** Reachloom looks for your link on the lead's page for 24 hours and tells you when it is live.
+
 ## Your agent
 
-With [MCP](/ai), the `list_pull_requests` tool shows your drafts and opened requests. It cannot open one: you do that in the app.
+With [MCP](/ai), the `list_pull_requests` tool shows your drafts and opened requests, and `read_conversation` lists the ones made for a conversation. `draft_site_change` and `draft_site_post` prepare changes to your own site, and `list_site_files` helps pick the links file. Opening one stays your decision in the app.
