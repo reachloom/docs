@@ -96,6 +96,18 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 
 The tool refuses won or archived conversations. It replaces any other waiting draft or failed answer in the conversation. It refuses when an answer is queued, or when an answer written by the owner is waiting.
 
+## Folders
+
+Folders file conversations, drafts, Reddit posts and pull requests in the Inbox. Filing a row never hides it from its status view.
+
+| Tool | Inputs | Result | Read-only |
+| --- | --- | --- | --- |
+| `list_folders` | None | Each folder with its id, name, icon, how many rows it holds and how many of its conversations are unread | Yes |
+| `create_folder` | `name`, `icon` | The new folder. Names are 1 to 40 characters and unique in the workspace, letter case aside | No |
+| `edit_folder` | `folderId`, optional `name`, `icon` | The changed folder. Only the folder changes; rows keep their place | No |
+| `reorder_folders` | `order`: every folder id, once each | The folders in their new order. Refused when the list is not exactly the workspace's folders | No |
+| `move_to_folder` | `folderId` (null takes rows out), `items` (1–100 of `type` conversation, draft, post or pull_request, with `id`) | How many rows moved. Refused as a whole when any id is not in this workspace | No |
+
 ## Exports
 
 | Tool | Inputs | Records | Read-only |
@@ -128,6 +140,7 @@ They answer `{ "items": [...], "nextCursor": "..." }`, 100 records at a time, th
 | `delete_idea` | `ideaId` (from `list_ideas`) | Deletes any idea, which is not suggested again. A campaign made from it stays |
 | `delete_content_page` | `contentAssetId` (from `list_content`) | Deletes a page of your site from Content |
 | `delete_content_source` | `sourceId` (from `list_content`) | Stops watching a feed or sitemap. Found pages stay |
+| `delete_folder` | `folderId` (from `list_folders`) | Deletes a folder only. The rows in it stay in the Inbox |
 
 Deleting cannot be undone. Each of these tools is limited to a shared 100 calls an hour.
 
