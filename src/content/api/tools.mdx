@@ -72,7 +72,7 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 | `open_pull_request` | `pageId`, `kind` (`list`, `site_link` or `site_post`) | Opens a drafted pull request on GitHub. `list` (the default) goes from the connected account to a list; `site_link` and `site_post` go to your own site repo through the GitHub App. Needs a subscription, 10 a day. It cannot be undone from here | No |
 | `get_site_target` | none | The site repo and links file that changes to your own site are made to, or null | Yes |
 | `set_site_target` | `repo`, `linksPath`, optional section, page and posts folder | Sets your own site repo and links file. The GitHub App must reach the repo and the file must exist | No |
-| `list_site_files` | `repo` | The text files (`.md`, `.mdx`, `.txt`) in your site repo, so a links file can be picked | Yes |
+| `list_site_files` | `repo`, optional `query` | The text files (`.md`, `.mdx`, `.txt`) in your site repo, up to 1000, and the total found. `query` searches by words in the path | Yes |
 | `draft_site_change` | `pageId` | Writes the line that links to a lead's page in your links file. Nothing is opened | No |
 | `draft_site_post` | `pageId` | Writes a blog post about a partner's page in your site repo. Nothing is opened | No |
 | `take_back_email` | `emailId` | Returns a queued email to a draft | No |
