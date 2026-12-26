@@ -129,6 +129,19 @@ They answer `{ "items": [...], "nextCursor": "..." }`, 100 records at a time, th
 
 `add_do_not_contact` is limited to 300 calls an hour.
 
+## Knowledge and incoming email
+
+Knowledge is what answers to incoming email are written from: facts, pages of your site and files. Files are added in the app.
+
+| Tool | Inputs | Result | Read-only |
+| --- | --- | --- | --- |
+| `list_knowledge` | None | Each entry with its id, title, text and status (`active` or `suggested`) | Yes |
+| `add_knowledge_page` | `url` | Reads a public page. A new one is saved as suggested; an address already saved is read again | No |
+| `list_outside_tools` | None | Your connected MCP servers and which of their tools answers may use. Workspace owner only | Yes |
+| `save_knowledge` | `title`, `body`, optional `entryId` | Saves the fact as suggested. It is used only after you approve it in the app | No |
+| `get_incoming_flow` | `mailboxId` | How the mailbox handles mail outside a campaign. Workspace owner only | Yes |
+| `set_incoming_flow` | `mailboxId`, optional `on`, `ignore`, `instructions`, `topics`, `otherHandling`, `followUp` | The saved settings. Topics can only be drafted or left to you. While the mailbox answers by itself, a tool can only switch it off. Workspace owner only | No |
+
 ## Deleting
 
 | Tool | Inputs | What it does |
@@ -141,6 +154,8 @@ They answer `{ "items": [...], "nextCursor": "..." }`, 100 records at a time, th
 | `delete_content_page` | `contentAssetId` (from `list_content`) | Deletes a page of your site from Content |
 | `delete_content_source` | `sourceId` (from `list_content`) | Stops watching a feed or sitemap. Found pages stay |
 | `delete_folder` | `folderId` (from `list_folders`) | Deletes a folder only. The rows in it stay in the Inbox |
+| `delete_knowledge` | `entryIds` (1–50, from `list_knowledge`) | Deletes knowledge entries |
+| `delete_outside_server` | `serverId` (from `list_outside_tools`) | Disconnects a server and forgets its token. Workspace owner only |
 
 Deleting cannot be undone. Each of these tools is limited to a shared 100 calls an hour.
 
