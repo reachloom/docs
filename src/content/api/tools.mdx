@@ -129,18 +129,30 @@ They answer `{ "items": [...], "nextCursor": "..." }`, 100 records at a time, th
 
 `add_do_not_contact` is limited to 300 calls an hour.
 
-## Knowledge and incoming email
+## Knowledge, workflows and campaign settings
 
-Knowledge is what answers to incoming email are written from: facts, pages of your site and files. Files are added in the app.
+Knowledge is what answers to incoming email are written from: facts, pages of your site and files. These tools can do what the app does, including approving knowledge and letting emails send by themselves. All need the workspace owner to change anything.
 
 | Tool | Inputs | Result | Read-only |
 | --- | --- | --- | --- |
-| `list_knowledge` | None | Each entry with its id, title, text and status (`active` or `suggested`) | Yes |
-| `add_knowledge_page` | `url` | Reads a public page. A new one is saved as suggested; an address already saved is read again | No |
-| `list_outside_tools` | None | Your connected MCP servers and which of their tools answers may use. Workspace owner only | Yes |
-| `save_knowledge` | `title`, `body`, optional `entryId` | Saves the fact as suggested. It is used only after you approve it in the app | No |
-| `get_incoming_flow` | `mailboxId` | How the mailbox handles mail outside a campaign. Workspace owner only | Yes |
-| `set_incoming_flow` | `mailboxId`, optional `on`, `ignore`, `instructions`, `topics`, `otherHandling`, `followUp` | The saved settings. Topics can only be drafted or left to you. While the mailbox answers by itself, a tool can only switch it off. Workspace owner only | No |
+| `list_knowledge` | None | Each entry with its id, kind, title, text and status (`active` or `suggested`) | Yes |
+| `save_knowledge` | `title`, `body`, optional `entryId`, `approved` | Saves a fact. Suggested unless `approved` is true | No |
+| `set_knowledge_approval` | `entryId`, `approved` | Approves an entry so answers use it, or puts it back to suggested | No |
+| `add_knowledge_page` | `url`, optional `approved` | Reads a public page; an address already saved is read again | No |
+| `add_knowledge_file` | `name`, `contentBase64`, optional `approved` | Reads a PDF, text or Markdown file up to 5 MB | No |
+| `list_workflows` | None | Every workflow with its type, what it runs and whether it is on | Yes |
+| `set_workflow` | `workflowId`, optional `name`, `on`, `confirmHealth` | Renames a workflow, or switches it on or off | No |
+| `create_campaign_workflow` | `campaignId`, optional `name` | Lists the campaign under Workflows. It does not switch it on | No |
+| `get_incoming_flow` | `mailboxId` | The mailbox's incoming email workflow and its recent activity, or nothing | Yes |
+| `set_incoming_flow` | `mailboxId`, any setting of the workflow | Creates the workflow (off) or changes it: topics and how each is handled (`auto`, `draft`, `manual`), folders, knowledge, lookups, review, delay, notifications, follow-up, addresses never read | No |
+| `try_incoming_flow` | `mailboxId`, `message` | How a sample email would be sorted and answered. Nothing is saved or sent | No |
+| `get_campaign_settings` | `campaignId` | Every setting of the campaign's steps | Yes |
+| `update_campaign_settings` | `campaignId`, any setting | Changes them, including `enabled` and `reviewBeforeSend` | No |
+| `set_campaign_mailboxes` | `campaignId`, `mailboxIds` | Which mailboxes send; empty means any | No |
+| `test_campaign_page` | `campaignId`, `url` | Runs one page through the steps without saving or sending | No |
+| `list_outside_tools` | None | Your connected MCP servers and which of their tools answers may use | Yes |
+| `add_outside_server` | `name`, `url`, optional `token` | Connects a server. No tool is allowed yet | No |
+| `update_outside_server` | `serverId`, optional `allowed`, `refresh` | Sets which read-only tools answers may call | No |
 
 ## Deleting
 
@@ -155,9 +167,66 @@ Knowledge is what answers to incoming email are written from: facts, pages of yo
 | `delete_content_source` | `sourceId` (from `list_content`) | Stops watching a feed or sitemap. Found pages stay |
 | `delete_folder` | `folderId` (from `list_folders`) | Deletes a folder only. The rows in it stay in the Inbox |
 | `delete_knowledge` | `entryIds` (1–50, from `list_knowledge`) | Deletes knowledge entries |
+| `delete_campaign_workflow` | `campaignId` | Pauses the campaign and takes it off Workflows. The campaign is kept |
+| `delete_incoming_flow` | `mailboxId` | Deletes the mailbox's incoming email workflow. Conversations and knowledge stay. Workspace owner only |
 | `delete_outside_server` | `serverId` (from `list_outside_tools`) | Disconnects a server and forgets its token. Workspace owner only |
 
 Deleting cannot be undone. Each of these tools is limited to a shared 100 calls an hour.
+
+## The rest of the app
+
+These run the same checks and limits as the screens they stand for. The ones that send or delete say so to your client.
+
+| Tool | Inputs | What it does | Read-only |
+| --- | --- | --- | --- |
+| `compose_send_email` | optional `mailboxId`, `to`, `subject`, `body` | Write a new email outside any campaign and send it now | No |
+| `send_reply_now` | `threadId`, `body` | Answer in a conversation and send it now, skipping the cancel delay | No |
+| `set_conversation_state` | `threadId`, `action`, optional `url`, optional `note`, optional `reason` | Mark a conversation won (give the url of the mention or link), archive it (give a reason), reopen it, mark its to-do done, mark it unread, or block the person for good | No |
+| `send_email_now` | `emailId`, optional `anyway` | Send a draft or queued email now | No |
+| `reschedule_email` | `emailId`, `sendAfter` | Move a queued email to a later time | No |
+| `resolve_unconfirmed_email` | `emailId`, `outcome` | An email whose outcome is unknown: record what the person found in their Sent folder | No |
+| `update_inbox_items` | `action`, optional `threadIds`, optional `emailIds`, optional `postIds`, optional `pullIds` | Mark read or unread, archive, restore, delete, or purge (delete for good) rows of the Inbox | No |
+| `add_contact` | `email`, optional `name`, optional `notes` | Add a person by hand | No |
+| `get_contact` | `contactId` | One person: their pages, conversations, block and what was sent | Yes |
+| `update_contact` | `contactId`, optional `name`, optional `email`, optional `notes`, optional `timezone` | Change a person's name, address, notes or time zone | No |
+| `check_contact_address` | `contactId` | Check a person's address again | No |
+| `unblock_contact` | `contactId`, optional `confirm` | Allow writing to a blocked person again | No |
+| `list_do_not_contact` | None | Addresses and domains on the do-not-contact list, newest first, apart from blocked people (list_contacts) | Yes |
+| `lift_do_not_contact` | `entryId`, optional `confirm` | Remove one do-not-contact entry | No |
+| `update_page` | `pageId`, optional `email`, optional `contactName`, optional `title`, optional `whyFit`, optional `notes`, optional `details`, optional `status` | Change a page: its contact address and name, title, why it fits, notes, details or status (new, skipped, closed, linked) | No |
+| `change_pages` | `campaignId`, `pageIds`, `action` | Delete, skip or put back several pages of a campaign | No |
+| `write_page_email` | `pageId`, optional `force` | Write the first email for one page now, as a draft | No |
+| `find_emails` | `campaignId`, optional `pageIds` | Look again for addresses of a campaign's pages that have none | No |
+| `list_tasks` | None | Recent background tasks of the workspace and how they are going | Yes |
+| `cancel_task` | `taskId` | Stop a running task | No |
+| `dismiss_task` | `taskId` | Remove a finished task from the progress list | No |
+| `get_pull_request` | `pageId`, optional `refresh` | The pull request for a page's GitHub list, with its comments | Yes |
+| `edit_pull_request_draft` | `pageId`, optional `entry`, optional `title`, optional `body` | Change the added line, title or body of a pull request draft | No |
+| `discard_pull_request_draft` | `pageId` | Throw away a pull request draft | No |
+| `reply_on_pull_request` | `pageId`, `action`, optional `body` | A comment on an open pull request: send the reply on GitHub (only the text the person approved), keep a draft, suggest one, or dismiss the comment | No |
+| `set_github_auto_open` | `autoOpen` | Whether pull requests are opened without approval | No |
+| `disconnect_github` | None | Disconnect the GitHub account | No |
+| `clear_site_target` | None | Forget the site repo, so changes to the site stop being prepared | No |
+| `list_social_posts` | `campaignId` | The social posts of a campaign, with the suggested comment and status | Yes |
+| `find_social_posts` | `campaignId`, optional `count`, optional `focus` | Search for social posts to answer | No |
+| `read_social_post` | `postId` | What was said under one post | Yes |
+| `update_social_post` | `postId`, optional `comment`, optional `replyDraft`, optional `status`, optional `whyFit` | Change the comment, the answer draft, why it fits or the status of a post | No |
+| `social_post_action` | `postId`, `action`, optional `text`, optional `author` | Write the comment or answer again (rewrite), add what the other person wrote (reply, with text), or record that the person answered | No |
+| `delete_social_post` | `postId` | Delete a post from the campaign | No |
+| `get_workspace_settings` | None | The workspace's name, site, product text, sender, footer and sending rules | Yes |
+| `update_workspace_settings` | optional `name`, optional `slug`, optional `siteUrl`, optional `about`, optional `notes`, optional `brandColors` | Change the workspace's name, address (slug), site, product text or brand colors | No |
+| `update_sender` | optional `name`, optional `signature`, optional `showUnsubscribeLink`, optional `unsubscribeText`, optional `postalAddress`, optional `avoidPaidCopy` | Who emails are from and how they end | No |
+| `update_sending` | optional `timezone`, optional `workStart`, optional `workEnd`, optional `workDays`, optional `skipDates`, optional `sendSpacingMinutes`, optional `mailboxHourlyCap`, optional `domainCooldownDays`, optional `bookingLink` | When and how fast emails leave: time zone, hours, days (0 is Sunday), skipped dates, spacing, limits, booking link | No |
+| `set_sending_paused` | `paused`, optional `reason` | The emergency stop for all sending of the workspace, or lifting it | No |
+| `set_mailbox_warmup` | `mailboxId`, `level` | Say how established a mailbox is; the warm-up restarts from there, and "established" ends it | No |
+| `check_mailbox_dns` | `mailboxId`, optional `selector` | MX, SPF, DMARC and DKIM of a mailbox's domain | Yes |
+| `manage_incoming_webhook` | `mailboxId`, `action`, optional `deliveryId` | For a mailbox that receives by webhook: disable or enable it, send a test email, or retry or discard a failed delivery | No |
+| `list_channel_deliveries` | `channelId` | What a notification channel was sent lately and what failed | Yes |
+| `replay_channel_delivery` | `channelId`, `deliveryId` | Send a failed notification again | No |
+| `get_search_console` | None | The Search Console connection and, until one is chosen, the properties to pick from | Yes |
+| `set_search_console_property` | `property` | Choose which Search Console property is read | No |
+| `disconnect_search_console` | None | Disconnect Search Console | No |
+| `scan_website` | `url` | Read a website and suggest the product profile | No |
 
 ## Restrictions and limits
 
@@ -190,7 +259,9 @@ Separately, the endpoint allows 120 requests per minute for each person and work
 
 ## What MCP cannot do
 
-There are no tools for sending, approval, deleting conversations or sent emails, switching campaigns on, lifting a do-not-contact entry, or managing settings other than the product description and notes. It also cannot change the address or kind of a content source: delete it and add the new one.
+Some things stay in the app: billing, API keys, members and invites, creating or deleting a workspace, signing in to Gmail, Outlook, GitHub or Search Console, mailbox passwords and server settings, webhook secrets, and your own account (sessions and email preferences). Agents write text themselves, so the app's "improve" buttons have no tool.
+
+An agent that reads email from strangers can be misled by it. If you do not want a connected agent to send, lift a do-not-contact entry or approve knowledge, tell it so, and check what it asks to do before you allow it.
 
 ## Prompts
 
