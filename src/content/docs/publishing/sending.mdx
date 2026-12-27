@@ -89,7 +89,7 @@ Change both numbers under **Bounces** in the mailbox's settings: the percentage 
 
 While a mailbox is paused, its conversations wait for it. New conversations can start from another mailbox of the campaign.
 
-Spam complaints are treated more strictly. Two within 7 days switch off every campaign in the workspace, for mailboxes that report them. Each campaign's [Activity](/tools/activity) says why, and you get an alert if you have set up [notifications](/account/notifications). When you switch a campaign on again, Reachloom asks you to confirm and counts only new complaints. The workspace chat and MCP cannot do this. Gmail, Outlook and SMTP do not report spam complaints. A mailbox with [delivery notifications](/publishing/incoming-webhooks#delivery-notifications) records them and adds that person to your do-not-contact list.
+Spam complaints do not pause campaigns. You get an alert if you have set up [notifications](/account/notifications), and the campaign's [Activity](/tools/activity) says who reported it. Gmail, Outlook and SMTP do not report spam complaints. A mailbox with [delivery notifications](/publishing/incoming-webhooks#delivery-notifications) records them and adds that person to your do-not-contact list.
 
 Bounced addresses are already on your do-not-contact list.
 
@@ -99,11 +99,11 @@ A mailbox that has not sent cold email before can be blocked if it suddenly send
 
 When you connect a mailbox, say how established it is:
 
-| You say | It starts at | Reaches 50 a day |
+| You say | It starts at | Daily limit, and when it reaches it |
 | --- | --- | --- |
-| New | 5 a day | on day 21 |
-| Some history | about 20 a day | on day 21 |
-| Established | no warm-up | at once |
+| New | 20 a day | 50, on day 14 |
+| Some history | partway, about 44 a day | 100, on day 14 |
+| Established | no warm-up | 200, at once |
 
 Only **first emails and follow-ups** are held. Answers to people who wrote to you are never held back and do not count toward the number. Your own daily limits still apply on top.
 
