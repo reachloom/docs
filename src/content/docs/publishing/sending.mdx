@@ -75,11 +75,17 @@ Opt-outs, bounces, and refusals stop further outreach to that address. Review th
 
 ## Address checks
 
-Before an address is saved or an email is sent, Reachloom checks that it is written correctly and that its domain has mail records. It never contacts the mailbox itself.
+Before an address is saved or an email is sent, Reachloom checks that it is written correctly and that its domain has mail records.
 
-- An address whose domain cannot receive email is not used. The page stays in **Needs email** and its notes say why. A typed address is refused with the reason. If a domain stops accepting mail after an email was drafted, the email is cancelled.
-- A probable typo of a big provider, such as gmial.com, is flagged and can still be sent.
-- If the lookup itself fails, the address is not blocked.
+- An address whose domain cannot receive email is not used. The page stays in **Needs email** and its notes say why. A typed address is refused with the reason. If a domain stops accepting mail after an email was drafted, the email is not sent.
+- A probable typo of a big provider, such as gmial.com, is flagged and nothing is sent until you correct it.
+- If the lookup itself fails, the address is flagged and sending waits until a later check passes.
+
+### Mailbox check
+
+Before a first email, Reachloom also asks the recipient's mail server whether the mailbox exists. No email is sent to do this. It usually happens shortly after the person is added, and can be repeated from their panel in [People](/tools/people). Replies and follow-ups are not checked this way.
+
+Only a clear answer that the mailbox does not exist stops the email. Some mail servers do not say, so a check can be inconclusive; the email is then sent as usual, and it can still bounce.
 
 ## Automatic pause
 
