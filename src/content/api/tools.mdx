@@ -84,8 +84,8 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 | Tool | Inputs | Result | Read-only |
 | --- | --- | --- | --- |
 | `check_inbox` | None | Syncs tracked conversations for new replies | No |
-| `list_conversations` | Optional `since` | Up to 60 conversations, with stage, intent, latest text, and `needsReply`. With `since`, those with a message since then, out of the newest 300 | Yes |
-| `read_conversation` | `conversationId` | Messages and waiting answers; each message text is limited to 2,000 characters. Also `siteChanges`: the pull requests made on your own site for this conversation (page, kind, status, title, number, link) | Yes |
+| `list_conversations` | Optional `since`, `cursor`, `waitingOnYou`, `toDo` | 100 conversations at a time, with stage, intent, latest text, `needsReply` and the open to-dos and questions (`open`) | Yes |
+| `read_conversation` | `conversationId` | Messages and waiting answers; each message text is limited to 2,000 characters. Also `notes`, `reading` (how the latest reply was understood) and `siteChanges`: the pull requests made on your own site for this conversation (page, kind, status, title, number, link) | Yes |
 | `draft_reply` | `conversationId`, `body` | Saves an answer as a draft and returns its `emailId` | No |
 
 `draft_reply` takes a body of 10–5,000 characters in the schema. It must include the whole message. The draft check then applies, and it rejects:
@@ -94,7 +94,7 @@ Every tool is marked with `openWorldHint: false`. Only the [delete tools](#delet
 - placeholders that were not filled in;
 - links to sites other than the workspace's site, its booking link, or the page's own domain.
 
-The tool refuses won or archived conversations. It replaces any other waiting draft or failed answer in the conversation. It refuses when an answer is queued, or when an answer written by the owner is waiting.
+It works on won, archived and standalone conversations too. It replaces any other waiting draft or failed answer in the conversation. It refuses when an answer is queued, or when an answer written by the owner is waiting.
 
 ## Folders
 
@@ -123,8 +123,8 @@ They answer `{ "items": [...], "nextCursor": "..." }`, 100 records at a time, th
 
 | Tool | Inputs | What it does |
 | --- | --- | --- |
-| `add_do_not_contact` | `value` (address or domain); optional `reason`: `opt_out` (default) or `manual` | Stops all email to it. Only a person can lift it, in the app |
-| `pause_campaign` | `campaignId` | Switches the campaign off. Only a person can switch it on |
+| `add_do_not_contact` | `value` (address or domain); optional `reason`: `opt_out` (default) or `manual` | Stops all email to it. `lift_do_not_contact` removes it, when you ask |
+| `pause_campaign` | `campaignId` | Switches the campaign off. `resume_campaign` switches it on, when you ask |
 | `set_contact_timezone` | `email`, `timezone` | Sets an existing person's time zone, such as `Europe/Berlin`. Empty removes it |
 
 `add_do_not_contact` is limited to 300 calls an hour.
@@ -182,6 +182,14 @@ These run the same checks and limits as the screens they stand for. The ones tha
 | `compose_send_email` | optional `mailboxId`, `to`, `subject`, `body` | Write a new email outside any campaign and send it now | No |
 | `send_reply_now` | `threadId`, `body` | Answer in a conversation and send it now, skipping the cancel delay | No |
 | `set_conversation_state` | `threadId`, `action`, optional `url`, optional `note`, optional `reason` | Mark a conversation won (give the url of the mention or link), archive it (give a reason), reopen it, mark its to-do done, mark it unread, or block the person for good | No |
+| `correct_reply_reading` | `threadId`, `situation` | Say how their latest reply should be read. The answer is written again and waits as a draft | No |
+| `list_notes` | `threadId` | The private notes, to-dos and open questions of a conversation. They are never emailed | Yes |
+| `add_note` | `threadId`, `text`, optional `kind`, `ownWords` | Add a private note or to-do to a conversation. It is used as a fact in emails only with `ownWords`, for text you said yourself | No |
+| `edit_note` | `threadId`, `noteId`, `text`, optional `ownWords` | Change the text of a note, to-do or question | No |
+| `reopen_note` | `threadId`, `noteId` | Put a done to-do back on the list | No |
+| `complete_note` | `threadId`, `noteId`, optional `url` | Mark a to-do done. With a url, that page is checked for your link | No |
+| `answer_question` | `threadId`, `noteId`, `answer` | Give the fact a conversation waits for. The reply is written, and queued when the campaign answers by itself | No |
+| `delete_note` | `threadId`, `noteId` | Delete a note, to-do or question for good | No |
 | `send_email_now` | `emailId`, optional `anyway` | Send a draft or queued email now | No |
 | `reschedule_email` | `emailId`, `sendAfter` | Move a queued email to a later time | No |
 | `resolve_unconfirmed_email` | `emailId`, `outcome` | An email whose outcome is unknown: record what the person found in their Sent folder | No |
@@ -214,6 +222,9 @@ These run the same checks and limits as the screens they stand for. The ones tha
 | `social_post_action` | `postId`, `action`, optional `text`, optional `author` | Write the comment or answer again (rewrite), add what the other person wrote (reply, with text), or record that the person answered | No |
 | `delete_social_post` | `postId` | Delete a post from the campaign | No |
 | `get_workspace_settings` | None | The workspace's name, site, product text, sender, footer and sending rules | Yes |
+| `get_writing_settings` | none | How AI writes: voice, deals, situations, rules and follow-ups, plus recent replies | Yes |
+| `update_writing_settings` | any of `tone`, `length`, `examples`, `paid`, `exchange`, `badge`, `situations`, `always`, `never`, `checkIn`, `followUp` | Change how AI writes. Only what you give changes | No |
+| `try_writing_settings` | `threadId`, `writing` | Compare the answer to a past reply with the saved and the changed settings. Nothing is saved or sent | Yes |
 | `update_workspace_settings` | optional `name`, optional `slug`, optional `siteUrl`, optional `about`, optional `notes`, optional `brandColors` | Change the workspace's name, address (slug), site, product text or brand colors | No |
 | `update_sender` | optional `name`, optional `signature`, optional `showUnsubscribeLink`, optional `unsubscribeText`, optional `postalAddress`, optional `avoidPaidCopy` | Who emails are from and how they end | No |
 | `update_sending` | optional `timezone`, optional `workStart`, optional `workEnd`, optional `workDays`, optional `skipDates`, optional `sendSpacingMinutes`, optional `mailboxHourlyCap`, optional `domainCooldownDays`, optional `bookingLink` | When and how fast emails leave: time zone, hours, days (0 is Sunday), skipped dates, spacing, limits, booking link | No |
@@ -227,6 +238,19 @@ These run the same checks and limits as the screens they stand for. The ones tha
 | `set_search_console_property` | `property` | Choose which Search Console property is read | No |
 | `disconnect_search_console` | None | Disconnect Search Console | No |
 | `scan_website` | `url` | Read a website and suggest the product profile | No |
+
+## Sending, campaigns and channels
+
+| Tool | What it does |
+| --- | --- |
+| `send_reply`, `recheck_delivery` | Queue a drafted answer, or check a delivery again |
+| `close_conversation`, `unarchive_conversation` | Close a conversation, with an optional last message, or bring it back |
+| `resume_campaign`, `archive_campaign` | Switch a paused campaign on, or put one away |
+| `require_review`, `set_review_before_send` | Make every email wait for approval, or (owner only) turn that off |
+| `get_mailbox_status`, `edit_mailbox`, `pause_mailbox`, `continue_mailbox`, `delete_mailbox` | Read and manage mailboxes |
+| `list_channels`, `add_channel`, `edit_channel`, `test_channel`, `delete_channel` | Manage notification channels |
+| `list_folders`, `create_folder`, `edit_folder`, `reorder_folders`, `delete_folder`, `move_to_folder` | Manage Inbox folders |
+| `list_pull_requests`, `github_app_install_link` | Pull requests made for you, and the link to connect GitHub |
 
 ## Restrictions and limits
 
